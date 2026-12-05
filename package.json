@@ -1,0 +1,14 @@
+{
+  "name": "valorant-ping-map-data",
+  "private": true,
+  "description": "Community-collected VALORANT ping readings to the EU servers, by city.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "fix": "node scripts/check.mjs --fix",
+    "build": "node scripts/build.mjs",
+    "import": "node scripts/import-form.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  }
+}

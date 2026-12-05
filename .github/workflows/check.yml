@@ -1,0 +1,36 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the data
+        run: node scripts/check.mjs
+      - name: Run tests
+        run: npm test
+      - name: Summarize data changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --depth=1 origin "$BASE_REF"
+          mkdir -p "$RUNNER_TEMP/before"
+          git show "origin/$BASE_REF:servers.json" > "$RUNNER_TEMP/before/servers.json"
+          git show "origin/$BASE_REF:observations.json" > "$RUNNER_TEMP/before/observations.json"
+          {
+            echo "## Data changes in this pull request"
+            echo
+            node scripts/diff.mjs "$RUNNER_TEMP/before" .
+          } | tee -a "$GITHUB_STEP_SUMMARY"

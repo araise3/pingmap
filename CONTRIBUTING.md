@@ -1,0 +1,63 @@
+# Contributing
+
+## Add a reading
+
+Pick whichever suits you:
+
+- **[The ping form](https://docs.google.com/forms/d/e/1FAIpQLSe9_NRhcOabPLSbwXg30tu5zTZ4s6TC-GrlKBsIVCbizl2NWw/viewform)**: no account needed. A maintainer checks your
+  answer and adds it.
+- **[An issue](../../issues/new?template=add-reading.yml)**: the same
+  questions, on GitHub.
+- **A pull request**: append your reading to the end of
+  [`observations.json`](observations.json) (fields in the
+  [README](README.md#format)), then run `node scripts/check.mjs --fix` and
+  `npm test` (Node 20 or newer, nothing to install). If you edit on github.com,
+  the Check workflow runs the same check and lists your changes in its summary.
+
+Your reading should come straight from the in-game server list, with every
+server on it. Use your city's centre for `coords`, never your address.
+
+## Fix or remove a reading
+
+Open a [fix](../../issues/new?template=fix-reading.yml) or
+[removal](../../issues/new?template=remove-reading.yml) issue, or a pull
+request. A reading you contributed comes off on request, no reason needed.
+
+## For maintainers: adding form answers
+
+The form belongs to the maintainer's Google account, which alone sees its
+answers. It was built by a short Apps Script (`createPingForm`, in the
+maintainer's Apps Script projects) so its question titles match
+`scripts/form.mjs` exactly.
+
+1. In the form, open Responses, then the menu, then **Download responses
+   (.csv)**. Keep the file out of the repository (`*.csv` is ignored).
+2. List the answers:
+
+   ```sh
+   node scripts/import-form.mjs responses.csv
+   ```
+
+3. Check an answer's screenshot if it has one, look up the city's coordinates
+   (city centre, longitude first, 4 decimals at most), and add it:
+
+   ```sh
+   node scripts/import-form.mjs responses.csv --row 3 --coords 16.3738,48.2082
+   ```
+
+   It prints the reading, the screenshot link and the note (neither is stored),
+   and appends the reading to `observations.json`. `--id`, `--country`,
+   `--date`, `--reference` and `--dry-run` are explained at the top of the
+   script. A city already in the data is refused: decide whether the new reading
+   replaces the old one and edit that entry by hand.
+4. Commit and push. The release workflow publishes a new version.
+
+The form's question titles must match `scripts/form.mjs`, which the importer
+uses to find the columns. If you rename a question, rename it there too.
+
+## Releases
+
+Every push to `main` that changes `servers.json` or `observations.json`
+publishes a release named after the date (`v2026.12.05`, then `v2026.12.05.2`
+for a second one that day) with `ping-map-data.json`, `observations.csv` and a
+list of the changes.

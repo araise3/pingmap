@@ -1,0 +1,17 @@
+name: Fix a reading
+description: A reading has a wrong number, place or date.
+title: "Fix: "
+labels: ["fix reading"]
+body:
+  - type: input
+    id: reading
+    attributes:
+      label: Reading (city)
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+    validations:
+      required: true

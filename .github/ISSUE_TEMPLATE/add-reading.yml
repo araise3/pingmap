@@ -1,0 +1,58 @@
+name: Add a ping reading
+description: Your ping to the EU servers from your city.
+title: "Reading: "
+labels: ["add reading"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open the server list next to the queue in VALORANT and copy the ping it shows for each server.
+        Everything below except the screenshot is published. Give your city, never your address.
+  - type: input
+    id: city
+    attributes:
+      label: City or town
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date of the reading
+      placeholder: "2026-12-05"
+    validations:
+      required: true
+  - type: textarea
+    id: pings
+    attributes:
+      label: Pings (ms)
+      value: |
+        Frankfurt:
+        Paris:
+        London:
+        Warsaw:
+        Stockholm:
+        Istanbul:
+        Madrid:
+        Riyadh:
+    validations:
+      required: true
+  - type: input
+    id: other
+    attributes:
+      label: Other servers (optional)
+      placeholder: "Mumbai 151, Cape Town 181, Tokyo 329"
+  - type: input
+    id: isp
+    attributes:
+      label: Internet provider (optional)
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot (optional)
+      description: Drop a screenshot of the server list here. It helps us check the numbers; it is visible on this issue.
