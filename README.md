@@ -1,12 +1,16 @@
 # VALORANT ping map data
 
-Ping readings from real connections to VALORANT's EU servers, one reading per
-city: what the in-game server list showed for Frankfurt, Paris, London, Warsaw,
-Stockholm, Istanbul, Madrid and Riyadh. The first release has seven cities.
+Ping readings from real connections to VALORANT's EU and North American
+servers, one reading per city: what the in-game server list showed for
+
+- **EU**: Frankfurt, Paris, London, Warsaw, Stockholm, Istanbul, Madrid and
+  Riyadh. Seven cities so far.
+- **NA**: Texas, Georgia, Illinois, N. Virginia, N. California and Oregon. One
+  city so far, so more are especially welcome.
 
 The readings power the ping map on [vlravg](https://vlravg1.pages.dev/servers),
-which estimates the ping from anywhere in Europe and around it from these
-samples.
+which estimates the ping from anywhere in Europe and around it, and in the
+United States and Canada, from these samples.
 
 ## Add your ping
 
@@ -15,9 +19,11 @@ The more cities, the better the map. It takes a minute:
 1. In VALORANT, open the server list next to the queue (Play, then the
    server or region selector). It shows your ping to each server.
 2. Fill in the [ping form](https://docs.google.com/forms/d/e/1FAIpQLSe9_NRhcOabPLSbwXg30tu5zTZ4s6TC-GrlKBsIVCbizl2NWw/viewform) with your city and those numbers.
+   The form covers the EU servers; for NA, use the issue below.
 
-Or, with a GitHub account, [open an issue](../../issues/new?template=add-reading.yml)
-or a pull request; see [CONTRIBUTING.md](CONTRIBUTING.md).
+Or, with a GitHub account, open an issue
+([EU](../../issues/new?template=add-reading.yml),
+[NA](../../issues/new?template=add-na-reading.yml)) or a pull request; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Download
 
@@ -31,15 +37,17 @@ Older versions and what changed in each are on the
 
 ## Format
 
-- [`servers.json`](servers.json): the servers, with an `id`, `name`, `country`
-  and `coords` (`[longitude, latitude]` of the city, not the datacenter).
+- [`servers.json`](servers.json): the servers, with an `id`, `region` (`eu` or
+  `na`), `name`, `country` and `coords` (`[longitude, latitude]` of the city, not the datacenter).
 - [`observations.json`](observations.json): the readings, newest last.
 
 ```json
 {
   "id": "helsinki",
+  "region": "eu",
   "city": "Helsinki",
   "country": "FIN",
+  "state": null,
   "coords": [24.9384, 60.1699],
   "date": "2026-10-14",
   "countryReference": true,
@@ -53,11 +61,13 @@ Older versions and what changed in each are on the
 | Field | Meaning |
 | --- | --- |
 | `id` | Unique, lower-case, usually the city. |
+| `region` | `eu` or `na`: whose servers the reading has. |
 | `city`, `country` | Where the reading was taken. `country` is a three-letter code from [`countries.json`](countries.json), the countries the map covers. |
+| `state` | In North America, the state or province, a code from [`states.json`](states.json) such as `US-TX`; `null` elsewhere. |
 | `coords` | The city centre, `[longitude, latitude]`, at most 4 decimals. Never an address. |
 | `date` | When the reading was taken (`YYYY-MM-DD`), or `null` when unknown. |
-| `countryReference` | The map shows this reading when someone picks the country. At most one per country. |
-| `pings` | Milliseconds to every server in `servers.json`, as the game showed them. |
+| `countryReference` | The map shows this reading when someone picks the country, or in North America the state or province. At most one for each. |
+| `pings` | Milliseconds to every server of the region in `servers.json`, as the game showed them. |
 | `otherPings` | Optional readings to servers outside the map, by name. |
 | `isp` | The internet provider, when the contributor gave it. |
 | `notes` | Anything a maintainer added. |
@@ -67,7 +77,8 @@ the older one.
 
 The release `ping-map-data.json` holds `version`, `serverCount`,
 `observationCount`, `servers` and `observations`. The CSV has one row per
-reading and one `<server>_ms` column per server.
+reading and one `<server>_ms` column per server, empty for the other region's
+servers. Releases before the NA servers have no `region` or `state`.
 
 ## What a reading is (and isn't)
 

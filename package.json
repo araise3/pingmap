@@ -1,7 +1,7 @@
 {
   "name": "valorant-ping-map-data",
   "private": true,
-  "description": "Community-collected VALORANT ping readings to the EU servers, by city.",
+  "description": "Community-collected VALORANT ping readings to the EU and North American servers, by city.",
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {

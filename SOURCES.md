@@ -4,6 +4,15 @@
   London, Warsaw, Stockholm, Istanbul, Madrid, Riyadh). Riot's support site
   also lists Bahrain; the in-game list took precedence. Coordinates are the
   cities, not datacenter addresses.
+- **NA servers**: the in-game server list in a screenshot supplied on 27 Dec
+  2026, matching [Riot's own list](https://support.riotgames.com/en-us/valorant/support-tools/server-select).
+  Both name only the state. The cities used for the coordinates (Dallas,
+  Atlanta, Chicago, Ashburn, San Jose, Portland) are assumptions: they come from
+  one uncited 2023 [list](https://theglobalgaming.com/valorant/exact-server-location),
+  which the only other page found naming them cites as its source.
+- **Austin**: a screenshot of the in-game NA server list, supplied on 27 Dec
+  2026 with its origin city. It is one connection; the reading is dated the day
+  it was supplied.
 - **First seven readings** (Berlin, Tbilisi, Helsinki, Luton, Jerez,
   Gothenburg, Saint Petersburg): screenshots of the in-game server list,
   collected for vlravg's ping map from 12 to 29 Oct 2026. Each is one
@@ -13,5 +22,7 @@
 - **Countries** (`countries.json`): the countries vlravg's ping map draws and
   lets people pick, with its three-letter codes (`KOS` for Kosovo and `PSX`
   for Palestine are not ISO codes).
+- **States and provinces** (`states.json`): ISO 3166-2 codes and names from
+  Natural Earth (public domain).
 - Later readings come from the ping form, issues and pull requests; each
   release lists what it added.

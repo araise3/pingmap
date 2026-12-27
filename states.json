@@ -1,0 +1,322 @@
+[
+  {
+    "code": "US-AL",
+    "name": "Alabama",
+    "country": "USA"
+  },
+  {
+    "code": "US-AK",
+    "name": "Alaska",
+    "country": "USA"
+  },
+  {
+    "code": "US-AZ",
+    "name": "Arizona",
+    "country": "USA"
+  },
+  {
+    "code": "US-AR",
+    "name": "Arkansas",
+    "country": "USA"
+  },
+  {
+    "code": "US-CA",
+    "name": "California",
+    "country": "USA"
+  },
+  {
+    "code": "US-CO",
+    "name": "Colorado",
+    "country": "USA"
+  },
+  {
+    "code": "US-CT",
+    "name": "Connecticut",
+    "country": "USA"
+  },
+  {
+    "code": "US-DE",
+    "name": "Delaware",
+    "country": "USA"
+  },
+  {
+    "code": "US-DC",
+    "name": "District of Columbia",
+    "country": "USA"
+  },
+  {
+    "code": "US-FL",
+    "name": "Florida",
+    "country": "USA"
+  },
+  {
+    "code": "US-GA",
+    "name": "Georgia",
+    "country": "USA"
+  },
+  {
+    "code": "US-HI",
+    "name": "Hawaii",
+    "country": "USA"
+  },
+  {
+    "code": "US-ID",
+    "name": "Idaho",
+    "country": "USA"
+  },
+  {
+    "code": "US-IL",
+    "name": "Illinois",
+    "country": "USA"
+  },
+  {
+    "code": "US-IN",
+    "name": "Indiana",
+    "country": "USA"
+  },
+  {
+    "code": "US-IA",
+    "name": "Iowa",
+    "country": "USA"
+  },
+  {
+    "code": "US-KS",
+    "name": "Kansas",
+    "country": "USA"
+  },
+  {
+    "code": "US-KY",
+    "name": "Kentucky",
+    "country": "USA"
+  },
+  {
+    "code": "US-LA",
+    "name": "Louisiana",
+    "country": "USA"
+  },
+  {
+    "code": "US-ME",
+    "name": "Maine",
+    "country": "USA"
+  },
+  {
+    "code": "US-MD",
+    "name": "Maryland",
+    "country": "USA"
+  },
+  {
+    "code": "US-MA",
+    "name": "Massachusetts",
+    "country": "USA"
+  },
+  {
+    "code": "US-MI",
+    "name": "Michigan",
+    "country": "USA"
+  },
+  {
+    "code": "US-MN",
+    "name": "Minnesota",
+    "country": "USA"
+  },
+  {
+    "code": "US-MS",
+    "name": "Mississippi",
+    "country": "USA"
+  },
+  {
+    "code": "US-MO",
+    "name": "Missouri",
+    "country": "USA"
+  },
+  {
+    "code": "US-MT",
+    "name": "Montana",
+    "country": "USA"
+  },
+  {
+    "code": "US-NE",
+    "name": "Nebraska",
+    "country": "USA"
+  },
+  {
+    "code": "US-NV",
+    "name": "Nevada",
+    "country": "USA"
+  },
+  {
+    "code": "US-NH",
+    "name": "New Hampshire",
+    "country": "USA"
+  },
+  {
+    "code": "US-NJ",
+    "name": "New Jersey",
+    "country": "USA"
+  },
+  {
+    "code": "US-NM",
+    "name": "New Mexico",
+    "country": "USA"
+  },
+  {
+    "code": "US-NY",
+    "name": "New York",
+    "country": "USA"
+  },
+  {
+    "code": "US-NC",
+    "name": "North Carolina",
+    "country": "USA"
+  },
+  {
+    "code": "US-ND",
+    "name": "North Dakota",
+    "country": "USA"
+  },
+  {
+    "code": "US-OH",
+    "name": "Ohio",
+    "country": "USA"
+  },
+  {
+    "code": "US-OK",
+    "name": "Oklahoma",
+    "country": "USA"
+  },
+  {
+    "code": "US-OR",
+    "name": "Oregon",
+    "country": "USA"
+  },
+  {
+    "code": "US-PA",
+    "name": "Pennsylvania",
+    "country": "USA"
+  },
+  {
+    "code": "US-RI",
+    "name": "Rhode Island",
+    "country": "USA"
+  },
+  {
+    "code": "US-SC",
+    "name": "South Carolina",
+    "country": "USA"
+  },
+  {
+    "code": "US-SD",
+    "name": "South Dakota",
+    "country": "USA"
+  },
+  {
+    "code": "US-TN",
+    "name": "Tennessee",
+    "country": "USA"
+  },
+  {
+    "code": "US-TX",
+    "name": "Texas",
+    "country": "USA"
+  },
+  {
+    "code": "US-UT",
+    "name": "Utah",
+    "country": "USA"
+  },
+  {
+    "code": "US-VT",
+    "name": "Vermont",
+    "country": "USA"
+  },
+  {
+    "code": "US-VA",
+    "name": "Virginia",
+    "country": "USA"
+  },
+  {
+    "code": "US-WA",
+    "name": "Washington",
+    "country": "USA"
+  },
+  {
+    "code": "US-WV",
+    "name": "West Virginia",
+    "country": "USA"
+  },
+  {
+    "code": "US-WI",
+    "name": "Wisconsin",
+    "country": "USA"
+  },
+  {
+    "code": "US-WY",
+    "name": "Wyoming",
+    "country": "USA"
+  },
+  {
+    "code": "CA-AB",
+    "name": "Alberta",
+    "country": "CAN"
+  },
+  {
+    "code": "CA-BC",
+    "name": "British Columbia",
+    "country": "CAN"
+  },
+  {
+    "code": "CA-MB",
+    "name": "Manitoba",
+    "country": "CAN"
+  },
+  {
+    "code": "CA-NB",
+    "name": "New Brunswick",
+    "country": "CAN"
+  },
+  {
+    "code": "CA-NL",
+    "name": "Newfoundland and Labrador",
+    "country": "CAN"
+  },
+  {
+    "code": "CA-NT",
+    "name": "Northwest Territories",
+    "country": "CAN"
+  },
+  {
+    "code": "CA-NS",
+    "name": "Nova Scotia",
+    "country": "CAN"
+  },
+  {
+    "code": "CA-NU",
+    "name": "Nunavut",
+    "country": "CAN"
+  },
+  {
+    "code": "CA-ON",
+    "name": "Ontario",
+    "country": "CAN"
+  },
+  {
+    "code": "CA-PE",
+    "name": "Prince Edward Island",
+    "country": "CAN"
+  },
+  {
+    "code": "CA-QC",
+    "name": "Québec",
+    "country": "CAN"
+  },
+  {
+    "code": "CA-SK",
+    "name": "Saskatchewan",
+    "country": "CAN"
+  },
+  {
+    "code": "CA-YT",
+    "name": "Yukon",
+    "country": "CAN"
+  }
+]

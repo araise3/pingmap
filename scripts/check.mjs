@@ -16,10 +16,10 @@ try {
   console.error(error.message);
   process.exit(1);
 }
-const { servers, observations, countries } = data;
+const { servers, observations, countries, states } = data;
 const errors = [
   ...validateServers(servers.value),
-  ...(Array.isArray(servers.value) ? validateObservations(observations.value, servers.value, { countries: countries.value }) : []),
+  ...(Array.isArray(servers.value) ? validateObservations(observations.value, servers.value, { countries: countries.value, states: states.value }) : []),
 ];
 if (errors.length) {
   console.error(`The data has ${errors.length} problem${errors.length === 1 ? '' : 's'}:`);

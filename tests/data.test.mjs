@@ -6,23 +6,27 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { OTHER_COUNTRY, parseCsv, parseFormDate, parseOtherPings, pingQuestion, FORM_QUESTIONS } from '../scripts/form.mjs';
-import { canonicalObservations, canonicalServers, diffMarkdown, distanceKm, serialize, toCsv, validateObservations, validateServers } from '../scripts/lib.mjs';
+import { canonicalObservations, canonicalServers, diffMarkdown, distanceKm, serialize, serversIn, toCsv, validateObservations, validateServers } from '../scripts/lib.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = name => JSON.parse(readFileSync(join(root, name), 'utf8'));
 const servers = read('servers.json');
 const countries = read('countries.json');
-const pings = (base = 20) => Object.fromEntries(servers.map((server, i) => [server.id, base + i]));
+const states = read('states.json');
+const pings = (base = 20, region = 'eu') => Object.fromEntries(serversIn(servers, region).map((server, i) => [server.id, base + i]));
 const reading = (id, coords, extra = {}) => ({
-  id, city: id, country: 'AUT', coords, date: '2026-12-01', countryReference: false,
+  id, region: 'eu', city: id, country: 'AUT', state: null, coords, date: '2026-12-01', countryReference: false,
   pings: pings(), otherPings: {}, isp: null, notes: null, ...extra,
 });
-const check = (list, options) => validateObservations(list, servers, { countries, today: '2026-12-05', ...options });
+const naReading = (id, coords, extra = {}) => reading(id, coords, {
+  region: 'na', country: 'USA', state: 'US-TX', pings: pings(20, 'na'), ...extra,
+});
+const check = (list, options) => validateObservations(list, servers, { countries, states, today: '2026-12-05', ...options });
 
 test('the committed data is valid and canonical', () => {
   const observations = read('observations.json');
   assert.deepEqual(validateServers(servers), []);
-  assert.deepEqual(check(observations), []);
+  assert.deepEqual(check(observations, { today: undefined }), []);
   assert.equal(serialize(canonicalServers(servers)), readFileSync(join(root, 'servers.json'), 'utf8').replace(/\r\n/g, '\n'));
   assert.equal(serialize(canonicalObservations(observations, servers)), readFileSync(join(root, 'observations.json'), 'utf8').replace(/\r\n/g, '\n'));
   assert.ok(observations.every(observation => observation.countryReference));
@@ -50,6 +54,37 @@ test('readings need every server, whole-ms pings and a sane place and date', () 
   }
 });
 
+test('North American readings use their own servers and name a state or province', () => {
+  assert.deepEqual(check([naReading('dallas', [-96.797, 32.7767])]), []);
+  assert.deepEqual(check([naReading('toronto', [-79.3832, 43.6532], { country: 'CAN', state: 'CA-ON' })]), []);
+  const cases = [
+    [naReading('a', [-96.797, 32.7767], { pings: pings() }), 'unknown server "frankfurt". Servers in na'],
+    [naReading('a', [-96.797, 32.7767], { state: null }), 'state or province code'],
+    [naReading('a', [-96.797, 32.7767], { state: 'US-ZZ' }), 'not in states.json'],
+    [naReading('a', [-96.797, 32.7767], { state: 'CA-ON' }), 'is in CAN, not USA'],
+    [naReading('a', [-96.797, 32.7767], { country: 'DEU' }), 'DEU is in region "eu"'],
+    [naReading('a', [-96.797, 32.7767], { region: 'ap' }), '"region" must be one of eu, na'],
+    [reading('a', [16.37, 48.2], { state: 'US-TX' }), 'must be null outside North America'],
+  ];
+  for (const [entry, message] of cases) {
+    const errors = check([entry]);
+    assert.ok(errors.some(error => error.includes(message)), `${message}: ${errors.join(' | ')}`);
+  }
+  // Each state can have its own reference reading; a country cannot.
+  const reference = { countryReference: true };
+  assert.deepEqual(check([naReading('dallas', [-96.797, 32.7767], reference), naReading('denver', [-104.9903, 39.7392], { ...reference, state: 'US-CO' })]), []);
+  assert.ok(check([naReading('dallas', [-96.797, 32.7767], reference), naReading('houston', [-95.3698, 29.7604], reference)])
+    .some(error => error.includes('US-TX already has a country reference')));
+});
+
+test('gaining the region and state fields is not a changed reading', () => {
+  const old = reading('vienna', [16.3738, 48.2082]);
+  delete old.region;
+  delete old.state;
+  const oldServers = servers.map(({ region, ...server }) => server);
+  assert.equal(diffMarkdown({ servers: oldServers, observations: [old] }, { servers, observations: [reading('vienna', [16.3738, 48.2082])] }), 'No data changes.');
+});
+
 test('readings cannot share an id, a spot, or a country reference', () => {
   const errors = check([
     reading('vienna', [16.3738, 48.2082], { countryReference: true }),
@@ -75,7 +110,9 @@ test('the CSV and the release diff describe the readings', () => {
   assert.equal(diffMarkdown(before, before), 'No data changes.');
   const csv = toCsv(servers, [reading('vienna', [16.3738, 48.2082], { otherPings: { Mumbai: 150, Tokyo: 250 }, notes: 'a, "b"' })]).trim().split('\n');
   assert.equal(csv.length, 2);
-  assert.ok(csv[1].endsWith(',Mumbai 150; Tokyo 250,"a, ""b"""'));
+  assert.match(csv[0], /^id,region,city,country,state,/);
+  assert.match(csv[1], /^vienna,eu,vienna,AUT,,/);
+  assert.ok(csv[1].endsWith(',,,,,,Mumbai 150; Tokyo 250,"a, ""b"""'));
 });
 
 test('form exports parse quoted CSV, local dates and free-text other pings', () => {
@@ -91,12 +128,12 @@ test('form exports parse quoted CSV, local dates and free-text other pings', () 
 test('the importer adds a form answer as a reading and keeps private fields out', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ping-import-'));
   try {
-    for (const name of ['servers.json', 'observations.json', 'countries.json', 'scripts']) cpSync(join(root, name), join(dir, name), { recursive: true });
-    const header = ['Timestamp', FORM_QUESTIONS.city, FORM_QUESTIONS.country, FORM_QUESTIONS.date, ...servers.map(pingQuestion),
+    for (const name of ['servers.json', 'observations.json', 'countries.json', 'states.json', 'scripts']) cpSync(join(root, name), join(dir, name), { recursive: true });
+    const header = ['Timestamp', FORM_QUESTIONS.city, FORM_QUESTIONS.country, FORM_QUESTIONS.date, ...serversIn(servers, 'eu').map(pingQuestion),
       FORM_QUESTIONS.isp, FORM_QUESTIONS.otherPings, FORM_QUESTIONS.screenshot, FORM_QUESTIONS.notes];
-    const row = ['2026/12/02 10:00:00', 'Wien', 'Austria', '1.12.2026', ...servers.map((_, i) => String(20 + i)),
+    const row = ['2026/12/02 10:00:00', 'Wien', 'Austria', '1.12.2026', ...serversIn(servers, 'eu').map((_, i) => String(20 + i)),
       'A1 Telekom', 'Mumbai 140', 'https://example.com/shot.png', 'my discord is someone'];
-    const other = ['2026/12/02 11:00:00', 'Somewhere', OTHER_COUNTRY, '2026-12-01', ...servers.map(() => '30'), '', '', '', ''];
+    const other = ['2026/12/02 11:00:00', 'Somewhere', OTHER_COUNTRY, '2026-12-01', ...serversIn(servers, 'eu').map(() => '30'), '', '', '', ''];
     const csv = join(dir, 'responses.csv');
     writeFileSync(csv, [header, row, other].map(cells => cells.map(cell => `"${cell}"`).join(',')).join('\n'));
     const run = (...args) => execFileSync(process.execPath, [join(dir, 'scripts', 'import-form.mjs'), csv, ...args], { encoding: 'utf8', stdio: 'pipe' });
@@ -111,7 +148,7 @@ test('the importer adds a form answer as a reading and keeps private fields out'
     const saved = JSON.parse(readFileSync(join(dir, 'observations.json'), 'utf8'));
     const added = saved.at(-1);
     assert.deepEqual(added, {
-      id: 'vienna', city: 'Wien', country: 'AUT', coords: [16.3738, 48.2082], date: '2026-12-01', countryReference: true,
+      id: 'vienna', region: 'eu', city: 'Wien', country: 'AUT', state: null, coords: [16.3738, 48.2082], date: '2026-12-01', countryReference: true,
       pings: pings(), otherPings: { Mumbai: 140 }, isp: 'A1 Telekom', notes: null,
     });
     assert.doesNotMatch(readFileSync(join(dir, 'observations.json'), 'utf8'), /example\.com|discord/);

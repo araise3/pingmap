@@ -1,8 +1,10 @@
 [
   {
     "id": "berlin",
+    "region": "eu",
     "city": "Berlin",
     "country": "DEU",
+    "state": null,
     "coords": [13.405, 52.52],
     "date": null,
     "countryReference": true,
@@ -22,8 +24,10 @@
   },
   {
     "id": "tbilisi",
+    "region": "eu",
     "city": "Tbilisi",
     "country": "GEO",
+    "state": null,
     "coords": [44.8271, 41.7151],
     "date": "2026-10-13",
     "countryReference": true,
@@ -43,8 +47,10 @@
   },
   {
     "id": "helsinki",
+    "region": "eu",
     "city": "Helsinki",
     "country": "FIN",
+    "state": null,
     "coords": [24.9384, 60.1699],
     "date": "2026-10-14",
     "countryReference": true,
@@ -68,8 +74,10 @@
   },
   {
     "id": "luton",
+    "region": "eu",
     "city": "Luton",
     "country": "GBR",
+    "state": null,
     "coords": [-0.4175, 51.8787],
     "date": "2026-10-15",
     "countryReference": true,
@@ -93,8 +101,10 @@
   },
   {
     "id": "jerez",
+    "region": "eu",
     "city": "Jerez",
     "country": "ESP",
+    "state": null,
     "coords": [-6.137, 36.685],
     "date": "2026-10-17",
     "countryReference": true,
@@ -118,8 +128,10 @@
   },
   {
     "id": "gothenburg",
+    "region": "eu",
     "city": "Gothenburg",
     "country": "SWE",
+    "state": null,
     "coords": [11.9746, 57.7089],
     "date": "2026-10-28",
     "countryReference": true,
@@ -143,8 +155,10 @@
   },
   {
     "id": "saint-petersburg",
+    "region": "eu",
     "city": "Saint Petersburg",
     "country": "RUS",
+    "state": null,
     "coords": [30.3351, 59.9343],
     "date": "2026-10-29",
     "countryReference": true,
@@ -163,6 +177,27 @@
       "Cape Town": 192,
       "Tokyo": 316
     },
+    "isp": null,
+    "notes": null
+  },
+  {
+    "id": "austin",
+    "region": "na",
+    "city": "Austin",
+    "country": "USA",
+    "state": "US-TX",
+    "coords": [-97.7431, 30.2672],
+    "date": "2026-12-27",
+    "countryReference": true,
+    "pings": {
+      "texas": 7,
+      "georgia": 17,
+      "illinois": 26,
+      "n-virginia": 28,
+      "n-california": 39,
+      "oregon": 54
+    },
+    "otherPings": {},
     "isp": null,
     "notes": null
   }

@@ -1,274 +1,352 @@
 [
   {
     "code": "ALB",
-    "name": "Albania"
+    "name": "Albania",
+    "region": "eu"
   },
   {
     "code": "DZA",
-    "name": "Algeria"
+    "name": "Algeria",
+    "region": "eu"
   },
   {
     "code": "AND",
-    "name": "Andorra"
+    "name": "Andorra",
+    "region": "eu"
   },
   {
     "code": "ARM",
-    "name": "Armenia"
+    "name": "Armenia",
+    "region": "eu"
   },
   {
     "code": "AUT",
-    "name": "Austria"
+    "name": "Austria",
+    "region": "eu"
   },
   {
     "code": "AZE",
-    "name": "Azerbaijan"
+    "name": "Azerbaijan",
+    "region": "eu"
   },
   {
     "code": "BHR",
-    "name": "Bahrain"
+    "name": "Bahrain",
+    "region": "eu"
   },
   {
     "code": "BLR",
-    "name": "Belarus"
+    "name": "Belarus",
+    "region": "eu"
   },
   {
     "code": "BEL",
-    "name": "Belgium"
+    "name": "Belgium",
+    "region": "eu"
   },
   {
     "code": "BIH",
-    "name": "Bosnia and Herzegovina"
+    "name": "Bosnia and Herzegovina",
+    "region": "eu"
   },
   {
     "code": "BGR",
-    "name": "Bulgaria"
+    "name": "Bulgaria",
+    "region": "eu"
   },
   {
     "code": "HRV",
-    "name": "Croatia"
+    "name": "Croatia",
+    "region": "eu"
   },
   {
     "code": "CYP",
-    "name": "Cyprus"
+    "name": "Cyprus",
+    "region": "eu"
   },
   {
     "code": "CZE",
-    "name": "Czechia"
+    "name": "Czechia",
+    "region": "eu"
   },
   {
     "code": "DNK",
-    "name": "Denmark"
+    "name": "Denmark",
+    "region": "eu"
   },
   {
     "code": "EGY",
-    "name": "Egypt"
+    "name": "Egypt",
+    "region": "eu"
   },
   {
     "code": "EST",
-    "name": "Estonia"
+    "name": "Estonia",
+    "region": "eu"
   },
   {
     "code": "FIN",
-    "name": "Finland"
+    "name": "Finland",
+    "region": "eu"
   },
   {
     "code": "FRA",
-    "name": "France"
+    "name": "France",
+    "region": "eu"
   },
   {
     "code": "GEO",
-    "name": "Georgia"
+    "name": "Georgia",
+    "region": "eu"
   },
   {
     "code": "DEU",
-    "name": "Germany"
+    "name": "Germany",
+    "region": "eu"
   },
   {
     "code": "GRC",
-    "name": "Greece"
+    "name": "Greece",
+    "region": "eu"
   },
   {
     "code": "HUN",
-    "name": "Hungary"
+    "name": "Hungary",
+    "region": "eu"
   },
   {
     "code": "ISL",
-    "name": "Iceland"
+    "name": "Iceland",
+    "region": "eu"
   },
   {
     "code": "IRN",
-    "name": "Iran"
+    "name": "Iran",
+    "region": "eu"
   },
   {
     "code": "IRQ",
-    "name": "Iraq"
+    "name": "Iraq",
+    "region": "eu"
   },
   {
     "code": "IRL",
-    "name": "Ireland"
+    "name": "Ireland",
+    "region": "eu"
   },
   {
     "code": "ISR",
-    "name": "Israel"
+    "name": "Israel",
+    "region": "eu"
   },
   {
     "code": "ITA",
-    "name": "Italy"
+    "name": "Italy",
+    "region": "eu"
   },
   {
     "code": "JOR",
-    "name": "Jordan"
+    "name": "Jordan",
+    "region": "eu"
   },
   {
     "code": "KAZ",
-    "name": "Kazakhstan"
+    "name": "Kazakhstan",
+    "region": "eu"
   },
   {
     "code": "KOS",
-    "name": "Kosovo"
+    "name": "Kosovo",
+    "region": "eu"
   },
   {
     "code": "KWT",
-    "name": "Kuwait"
+    "name": "Kuwait",
+    "region": "eu"
   },
   {
     "code": "LVA",
-    "name": "Latvia"
+    "name": "Latvia",
+    "region": "eu"
   },
   {
     "code": "LBN",
-    "name": "Lebanon"
+    "name": "Lebanon",
+    "region": "eu"
   },
   {
     "code": "LBY",
-    "name": "Libya"
+    "name": "Libya",
+    "region": "eu"
   },
   {
     "code": "LIE",
-    "name": "Liechtenstein"
+    "name": "Liechtenstein",
+    "region": "eu"
   },
   {
     "code": "LTU",
-    "name": "Lithuania"
+    "name": "Lithuania",
+    "region": "eu"
   },
   {
     "code": "LUX",
-    "name": "Luxembourg"
+    "name": "Luxembourg",
+    "region": "eu"
   },
   {
     "code": "MLT",
-    "name": "Malta"
+    "name": "Malta",
+    "region": "eu"
   },
   {
     "code": "MDA",
-    "name": "Moldova"
+    "name": "Moldova",
+    "region": "eu"
   },
   {
     "code": "MCO",
-    "name": "Monaco"
+    "name": "Monaco",
+    "region": "eu"
   },
   {
     "code": "MNE",
-    "name": "Montenegro"
+    "name": "Montenegro",
+    "region": "eu"
   },
   {
     "code": "MAR",
-    "name": "Morocco"
+    "name": "Morocco",
+    "region": "eu"
   },
   {
     "code": "NLD",
-    "name": "Netherlands"
+    "name": "Netherlands",
+    "region": "eu"
   },
   {
     "code": "MKD",
-    "name": "North Macedonia"
+    "name": "North Macedonia",
+    "region": "eu"
   },
   {
     "code": "NOR",
-    "name": "Norway"
+    "name": "Norway",
+    "region": "eu"
   },
   {
     "code": "PSX",
-    "name": "Palestine"
+    "name": "Palestine",
+    "region": "eu"
   },
   {
     "code": "POL",
-    "name": "Poland"
+    "name": "Poland",
+    "region": "eu"
   },
   {
     "code": "PRT",
-    "name": "Portugal"
+    "name": "Portugal",
+    "region": "eu"
   },
   {
     "code": "QAT",
-    "name": "Qatar"
+    "name": "Qatar",
+    "region": "eu"
   },
   {
     "code": "ROU",
-    "name": "Romania"
+    "name": "Romania",
+    "region": "eu"
   },
   {
     "code": "RUS",
-    "name": "Russia"
+    "name": "Russia",
+    "region": "eu"
   },
   {
     "code": "SMR",
-    "name": "San Marino"
+    "name": "San Marino",
+    "region": "eu"
   },
   {
     "code": "SAU",
-    "name": "Saudi Arabia"
+    "name": "Saudi Arabia",
+    "region": "eu"
   },
   {
     "code": "SRB",
-    "name": "Serbia"
+    "name": "Serbia",
+    "region": "eu"
   },
   {
     "code": "SVK",
-    "name": "Slovakia"
+    "name": "Slovakia",
+    "region": "eu"
   },
   {
     "code": "SVN",
-    "name": "Slovenia"
+    "name": "Slovenia",
+    "region": "eu"
   },
   {
     "code": "ESP",
-    "name": "Spain"
+    "name": "Spain",
+    "region": "eu"
   },
   {
     "code": "SWE",
-    "name": "Sweden"
+    "name": "Sweden",
+    "region": "eu"
   },
   {
     "code": "CHE",
-    "name": "Switzerland"
+    "name": "Switzerland",
+    "region": "eu"
   },
   {
     "code": "SYR",
-    "name": "Syria"
+    "name": "Syria",
+    "region": "eu"
   },
   {
     "code": "TUN",
-    "name": "Tunisia"
+    "name": "Tunisia",
+    "region": "eu"
   },
   {
     "code": "TUR",
-    "name": "Türkiye"
+    "name": "Türkiye",
+    "region": "eu"
   },
   {
     "code": "UKR",
-    "name": "Ukraine"
+    "name": "Ukraine",
+    "region": "eu"
   },
   {
     "code": "ARE",
-    "name": "United Arab Emirates"
+    "name": "United Arab Emirates",
+    "region": "eu"
   },
   {
     "code": "GBR",
-    "name": "United Kingdom"
+    "name": "United Kingdom",
+    "region": "eu"
   },
   {
     "code": "VAT",
-    "name": "Vatican City"
+    "name": "Vatican City",
+    "region": "eu"
+  },
+  {
+    "code": "CAN",
+    "name": "Canada",
+    "region": "na"
+  },
+  {
+    "code": "USA",
+    "name": "United States",
+    "region": "na"
   }
 ]

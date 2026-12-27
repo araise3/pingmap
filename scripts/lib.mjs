@@ -1,13 +1,17 @@
 // Shared helpers for checking, formatting and building the ping data.
 // No dependencies: Node 20 or newer is enough.
 
-export const OBSERVATION_KEYS = ['id', 'city', 'country', 'coords', 'date', 'countryReference', 'pings', 'otherPings', 'isp', 'notes'];
-export const SERVER_KEYS = ['id', 'name', 'country', 'coords'];
+export const REGIONS = ['eu', 'na'];
+export const OBSERVATION_KEYS = ['id', 'region', 'city', 'country', 'state', 'coords', 'date', 'countryReference', 'pings', 'otherPings', 'isp', 'notes'];
+export const SERVER_KEYS = ['id', 'region', 'name', 'country', 'coords'];
 // Two readings closer than this would sit on top of each other on the map
 // (the map's estimate is exact at every observed point).
 export const MIN_SEPARATION_KM = 10;
 const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const COUNTRY_RE = /^[A-Z]{3}$/;
+// A reading only has pings to the servers of its own region.
+export const serversIn = (servers, region) => servers.filter(server => server.region === region);
+const STATE_RE = /^[A-Z]{2}-[A-Z]{2}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const EARTH_KM = 6371;
 
@@ -61,6 +65,7 @@ export function validateServers(servers) {
     if (!ID_RE.test(server.id || '')) errors.push(`${where}: "id" must be lower-case letters, digits and dashes.`);
     else if (ids.has(server.id)) errors.push(`${where}: id "${server.id}" is used twice.`);
     else ids.add(server.id);
+    if (!REGIONS.includes(server.region)) errors.push(`${where}: "region" must be one of ${REGIONS.join(', ')}.`);
     for (const key of ['name', 'country']) {
       if (typeof server[key] !== 'string' || !server[key].trim()) errors.push(`${where}: "${key}" must be a non-empty string.`);
     }
@@ -70,11 +75,11 @@ export function validateServers(servers) {
 }
 
 // Returns human-readable problems; empty means the data is valid.
-export function validateObservations(observations, servers, { countries = null, today = new Date().toISOString().slice(0, 10) } = {}) {
+export function validateObservations(observations, servers, { countries = null, states = null, today = new Date().toISOString().slice(0, 10) } = {}) {
   const errors = [];
   if (!Array.isArray(observations)) return ['observations.json must be a JSON array.'];
-  const serverIds = servers.map(server => server.id);
-  const countryCodes = countries ? new Set(countries.map(country => country.code)) : null;
+  const countryRegions = countries ? new Map(countries.map(country => [country.code, country.region])) : null;
+  const stateCountries = states ? new Map(states.map(state => [state.code, state.country])) : null;
   const ids = new Set();
   const placed = [];
   const referenceFor = new Map();
@@ -86,14 +91,22 @@ export function validateObservations(observations, servers, { countries = null, 
       return;
     }
     checkKeys(observation, OBSERVATION_KEYS, where, errors);
-    const { id, city, country, coords, date, countryReference, pings, otherPings, isp, notes } = observation;
+    const { id, region, city, country, state, coords, date, countryReference, pings, otherPings, isp, notes } = observation;
 
     if (!ID_RE.test(id || '')) errors.push(`${where}: "id" must be lower-case letters, digits and dashes, like "saint-petersburg".`);
     else if (ids.has(id)) errors.push(`${where}: id "${id}" is used twice.`);
     else ids.add(id);
+    const knownRegion = REGIONS.includes(region);
+    if (!knownRegion) errors.push(`${where}: "region" must be one of ${REGIONS.join(', ')}.`);
     if (typeof city !== 'string' || !city.trim() || city !== city.trim()) errors.push(`${where}: "city" must be a non-empty string without surrounding spaces.`);
     if (!COUNTRY_RE.test(country || '')) errors.push(`${where}: "country" must be a three-letter code like "DEU".`);
-    else if (countryCodes && !countryCodes.has(country)) errors.push(`${where}: country "${country}" is not in countries.json.`);
+    else if (countryRegions && !countryRegions.has(country)) errors.push(`${where}: country "${country}" is not in countries.json.`);
+    else if (countryRegions && knownRegion && countryRegions.get(country) !== region) errors.push(`${where}: ${country} is in region "${countryRegions.get(country)}", not "${region}".`);
+    if (region === 'na') {
+      if (typeof state !== 'string' || !STATE_RE.test(state)) errors.push(`${where}: "state" must be a state or province code like "US-TX" or "CA-ON".`);
+      else if (stateCountries && !stateCountries.has(state)) errors.push(`${where}: state "${state}" is not in states.json.`);
+      else if (stateCountries && stateCountries.get(state) !== country) errors.push(`${where}: state "${state}" is in ${stateCountries.get(state)}, not ${country}.`);
+    } else if (state !== null) errors.push(`${where}: "state" must be null outside North America.`);
 
     if (checkCoords(coords, where, errors)) {
       const near = placed.find(other => distanceKm(other.coords, coords) < MIN_SEPARATION_KM);
@@ -109,18 +122,21 @@ export function validateObservations(observations, servers, { countries = null, 
 
     if (typeof countryReference !== 'boolean') errors.push(`${where}: "countryReference" must be true or false.`);
     else if (countryReference && COUNTRY_RE.test(country || '')) {
-      if (referenceFor.has(country)) errors.push(`${where}: ${country} already has a country reference (${referenceFor.get(country)}); only one observation per country can be.`);
-      else referenceFor.set(country, where);
+      // People pick a state or province in North America, a country elsewhere.
+      const place = region === 'na' ? state : country;
+      if (referenceFor.has(place)) errors.push(`${where}: ${place} already has a country reference (${referenceFor.get(place)}); only one observation per country, state or province can be.`);
+      else referenceFor.set(place, where);
     }
 
+    const serverIds = serversIn(servers, region).map(server => server.id);
     if (!pings || typeof pings !== 'object' || Array.isArray(pings)) {
       errors.push(`${where}: "pings" must be an object with one value per server.`);
     } else {
       for (const key of Object.keys(pings)) {
-        if (!serverIds.includes(key)) errors.push(`${where}: "pings" has unknown server "${key}". Servers: ${serverIds.join(', ')}.`);
+        if (!serverIds.includes(key)) errors.push(`${where}: "pings" has unknown server "${key}". Servers in ${region}: ${serverIds.join(', ')}.`);
       }
       for (const serverId of serverIds) {
-        if (!(serverId in pings)) errors.push(`${where}: "pings" is missing ${serverId}. Every reading needs all ${serverIds.length} servers.`);
+        if (!(serverId in pings)) errors.push(`${where}: "pings" is missing ${serverId}. Every reading needs all ${serverIds.length} servers of its region.`);
         else if (!isPing(pings[serverId])) errors.push(`${where}: ping to ${serverId} must be a whole number of ms from 1 to 999.`);
       }
     }
@@ -145,7 +161,7 @@ export function canonicalObservations(observations, servers) {
   return observations.map(observation => {
     const out = {};
     for (const key of OBSERVATION_KEYS) out[key] = observation[key];
-    out.pings = Object.fromEntries(servers.map(server => [server.id, observation.pings?.[server.id]]));
+    out.pings = Object.fromEntries(serversIn(servers, observation.region).map(server => [server.id, observation.pings?.[server.id]]));
     return out;
   });
 }
@@ -167,12 +183,13 @@ const csvCell = value => {
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
 
-// One row per observation, one column per server.
+// One row per observation, one column per server; servers of the other region
+// are left empty.
 export function toCsv(servers, observations) {
-  const header = ['id', 'city', 'country', 'longitude', 'latitude', 'date', 'country_reference', 'isp',
+  const header = ['id', 'region', 'city', 'country', 'state', 'longitude', 'latitude', 'date', 'country_reference', 'isp',
     ...servers.map(server => `${server.id}_ms`), 'other_pings', 'notes'];
   const rows = observations.map(observation => [
-    observation.id, observation.city, observation.country, observation.coords[0], observation.coords[1], observation.date,
+    observation.id, observation.region, observation.city, observation.country, observation.state, observation.coords[0], observation.coords[1], observation.date,
     observation.countryReference, observation.isp, ...servers.map(server => observation.pings[server.id]),
     Object.entries(observation.otherPings).map(([name, ms]) => `${name} ${ms}`).join('; '), observation.notes,
   ]);
@@ -184,7 +201,10 @@ export function diffMarkdown(before, after) {
   const afterServers = new Map(after.servers.map(server => [server.id, server]));
   const oldById = new Map(before.observations.map(observation => [observation.id, observation]));
   const newById = new Map(after.observations.map(observation => [observation.id, observation]));
-  const label = observation => `${observation.city} (${observation.country}${observation.date ? `, ${observation.date}` : ''})`;
+  // Releases before the North America region have no region or state; gaining
+  // those fields is a format change, not a changed reading.
+  const differs = (old, now, key) => key in old && old[key] !== now[key];
+  const label = observation => `${observation.city} (${observation.state || observation.country}${observation.date ? `, ${observation.date}` : ''})`;
   const lines = [];
   const section = (title, items) => {
     if (items.length) lines.push(`### ${title} (${items.length})`, '', ...items, '');
@@ -197,8 +217,8 @@ export function diffMarkdown(before, after) {
     const old = oldById.get(observation.id);
     if (!old) continue;
     const notes = [];
-    for (const key of ['city', 'country', 'date', 'isp', 'notes', 'countryReference']) {
-      if (old[key] !== observation[key]) notes.push(`${key} ${JSON.stringify(old[key])} → ${JSON.stringify(observation[key])}`);
+    for (const key of ['region', 'city', 'country', 'state', 'date', 'isp', 'notes', 'countryReference']) {
+      if (differs(old, observation, key)) notes.push(`${key} ${JSON.stringify(old[key])} → ${JSON.stringify(observation[key])}`);
     }
     if (old.coords.join() !== observation.coords.join()) notes.push(`coords ${old.coords.join(', ')} → ${observation.coords.join(', ')}`);
     for (const id of new Set([...Object.keys(old.pings), ...Object.keys(observation.pings)])) {
@@ -211,7 +231,7 @@ export function diffMarkdown(before, after) {
   section('Added servers', after.servers.filter(server => !beforeServers.has(server.id)).map(server => `- ${server.name}`));
   section('Removed servers', before.servers.filter(server => !afterServers.has(server.id)).map(server => `- ${server.name}`));
   const movedServers = after.servers.filter(server => beforeServers.has(server.id)
-    && JSON.stringify(beforeServers.get(server.id)) !== JSON.stringify(server)).map(server => `- ${server.name}`);
+    && Object.keys(beforeServers.get(server.id)).some(key => JSON.stringify(beforeServers.get(server.id)[key]) !== JSON.stringify(server[key]))).map(server => `- ${server.name}`);
   section('Changed servers', movedServers);
   return lines.length ? lines.join('\n').trimEnd() : 'No data changes.';
 }

@@ -1,50 +1,100 @@
 [
   {
     "id": "frankfurt",
+    "region": "eu",
     "name": "Frankfurt",
     "country": "Germany",
     "coords": [8.6821, 50.1109]
   },
   {
     "id": "paris",
+    "region": "eu",
     "name": "Paris",
     "country": "France",
     "coords": [2.3522, 48.8566]
   },
   {
     "id": "london",
+    "region": "eu",
     "name": "London",
     "country": "United Kingdom",
     "coords": [-0.1276, 51.5072]
   },
   {
     "id": "warsaw",
+    "region": "eu",
     "name": "Warsaw",
     "country": "Poland",
     "coords": [21.0122, 52.2297]
   },
   {
     "id": "stockholm",
+    "region": "eu",
     "name": "Stockholm",
     "country": "Sweden",
     "coords": [18.0686, 59.3293]
   },
   {
     "id": "istanbul",
+    "region": "eu",
     "name": "Istanbul",
     "country": "Türkiye",
     "coords": [28.9784, 41.0082]
   },
   {
     "id": "madrid",
+    "region": "eu",
     "name": "Madrid",
     "country": "Spain",
     "coords": [-3.7038, 40.4168]
   },
   {
     "id": "riyadh",
+    "region": "eu",
     "name": "Riyadh",
     "country": "Saudi Arabia",
     "coords": [46.6753, 24.7136]
+  },
+  {
+    "id": "texas",
+    "region": "na",
+    "name": "US Central (Texas)",
+    "country": "United States",
+    "coords": [-96.797, 32.7767]
+  },
+  {
+    "id": "georgia",
+    "region": "na",
+    "name": "US Central (Georgia)",
+    "country": "United States",
+    "coords": [-84.388, 33.749]
+  },
+  {
+    "id": "illinois",
+    "region": "na",
+    "name": "US Central (Illinois)",
+    "country": "United States",
+    "coords": [-87.6298, 41.8781]
+  },
+  {
+    "id": "n-virginia",
+    "region": "na",
+    "name": "US East (N. Virginia)",
+    "country": "United States",
+    "coords": [-77.4874, 39.0438]
+  },
+  {
+    "id": "n-california",
+    "region": "na",
+    "name": "US West (N. California)",
+    "country": "United States",
+    "coords": [-121.8863, 37.3382]
+  },
+  {
+    "id": "oregon",
+    "region": "na",
+    "name": "US West (Oregon)",
+    "country": "United States",
+    "coords": [-122.6784, 45.5152]
   }
 ]

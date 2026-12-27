@@ -11,6 +11,6 @@ export async function readData() {
       throw new Error(`${name} is not valid JSON: ${error.message}`);
     }
   };
-  const [servers, observations, countries] = await Promise.all(['servers.json', 'observations.json', 'countries.json'].map(read));
-  return { servers, observations, countries };
+  const [servers, observations, countries, states] = await Promise.all(['servers.json', 'observations.json', 'countries.json', 'states.json'].map(read));
+  return { servers, observations, countries, states };
 }

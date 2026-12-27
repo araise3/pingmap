@@ -15,13 +15,16 @@
 //                      country already has one (that one stops being it)
 //   --dry-run          print the reading without writing it
 //
+// The form asks for the EU servers, so it only adds EU readings. North American
+// readings come from issues and pull requests.
+//
 // The screenshot link and the free-text note are printed for checking and
 // never stored: the form promises they stay private. The provider is stored.
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { dataFile, readData } from './data.mjs';
 import { FORM_QUESTIONS, OTHER_COUNTRY, parseCsv, parseFormDate, parseOtherPings, pingQuestion } from './form.mjs';
-import { canonicalObservations, serialize, slugify, validateObservations } from './lib.mjs';
+import { canonicalObservations, serialize, serversIn, slugify, validateObservations } from './lib.mjs';
 
 const args = process.argv.slice(2);
 const option = name => {
@@ -36,13 +39,14 @@ const fail = message => {
 };
 if (!csvPath) fail('Usage: node scripts/import-form.mjs <responses.csv> [--row n --coords lon,lat]');
 
-const { servers, observations, countries } = await readData();
+const { servers, observations, countries, states } = await readData();
+const formServers = serversIn(servers.value, 'eu');
 const [header, ...answers] = parseCsv((await readFile(csvPath, 'utf8')).replace(/^﻿/, ''));
 const column = title => {
   const index = header.findIndex(cell => cell.trim().toLowerCase() === title.toLowerCase());
   return index;
 };
-const required = [FORM_QUESTIONS.city, FORM_QUESTIONS.country, FORM_QUESTIONS.date, ...servers.value.map(pingQuestion)];
+const required = [FORM_QUESTIONS.city, FORM_QUESTIONS.country, FORM_QUESTIONS.date, ...formServers.map(pingQuestion)];
 const missing = required.filter(title => column(title) === -1);
 if (missing.length) fail(`The CSV has no column for: ${missing.join(', ')}. Was it exported from the ping map form?`);
 const cell = (answer, title) => (column(title) === -1 ? '' : (answer[column(title)] || '').trim());
@@ -75,7 +79,7 @@ if (!parsedDate.date) fail(`Could not read the date "${cell(answer, FORM_QUESTIO
 if (parsedDate.guessed) console.warn(`Read "${cell(answer, FORM_QUESTIONS.date)}" as ${parsedDate.date} (month first). Pass --date if that is wrong.`);
 
 const pings = {};
-for (const server of servers.value) {
+for (const server of formServers) {
   const text = cell(answer, pingQuestion(server)).replace(/\s*ms$/i, '');
   pings[server.id] = /^\d+$/.test(text) ? Number(text) : text;
 }
@@ -87,8 +91,10 @@ const hasReference = observations.value.some(entry => entry.country === country 
 if (flag('reference')) for (const entry of observations.value) if (entry.country === country) entry.countryReference = false;
 const reading = {
   id,
+  region: 'eu',
   city,
   country,
+  state: null,
   coords,
   date: parsedDate.date,
   countryReference: flag('reference') || !hasReference,
@@ -100,7 +106,7 @@ const reading = {
 };
 
 const next = [...observations.value, reading];
-const errors = validateObservations(next, servers.value, { countries: countries.value });
+const errors = validateObservations(next, servers.value, { countries: countries.value, states: states.value });
 if (errors.length) fail(`This answer would make the data invalid:\n${errors.map(error => `  - ${error}`).join('\n')}`);
 
 console.log(JSON.stringify(reading, null, 2));
