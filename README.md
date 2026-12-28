@@ -12,31 +12,19 @@ servers, one reading per city, open for anyone to use.
 The colours are estimates worked out from the readings. Only the white dots
 were measured.
 
-## Explore the readings
+## The ping map
 
 <!-- count:start -->
 **9 cities measured so far**: 7 in Europe, 2 in North America.
 <!-- count:end -->
-Click a pin for that city's ping to every server. A blue circle with a number is
-several cities close together: zoom in to split it.
+Each picture shows the ping to one server: the coloured dots are measured
+cities, and the lines are estimates 10 ms apart. Open the
+[live map](https://vlravg1.pages.dev/servers) to pick any server or city.
 
 <!-- readings:start -->
 ### Europe
 
-```geojson
-{
-  "type": "FeatureCollection",
-  "features": [
-    {"type":"Feature","properties":{"City":"Berlin","Frankfurt":"13 ms","Paris":"19 ms","London":"24 ms","Warsaw":"31 ms","Stockholm":"35 ms","Istanbul":"44 ms","Madrid":"46 ms","Riyadh":"97 ms"},"geometry":{"type":"Point","coordinates":[13.405,52.52]}},
-    {"type":"Feature","properties":{"City":"Tbilisi","Istanbul":"40 ms","Frankfurt":"52 ms","Paris":"59 ms","London":"63 ms","Warsaw":"68 ms","Stockholm":"74 ms","Madrid":"85 ms","Riyadh":"136 ms"},"geometry":{"type":"Point","coordinates":[44.8271,41.7151]}},
-    {"type":"Feature","properties":{"City":"Helsinki","Stockholm":"15 ms","Warsaw":"28 ms","Frankfurt":"33 ms","London":"38 ms","Paris":"39 ms","Istanbul":"63 ms","Madrid":"64 ms","Riyadh":"117 ms"},"geometry":{"type":"Point","coordinates":[24.9384,60.1699]}},
-    {"type":"Feature","properties":{"City":"Luton","London":"8 ms","Paris":"13 ms","Frankfurt":"17 ms","Stockholm":"34 ms","Warsaw":"37 ms","Madrid":"40 ms","Istanbul":"49 ms","Riyadh":"104 ms"},"geometry":{"type":"Point","coordinates":[-0.4175,51.8787]}},
-    {"type":"Feature","properties":{"City":"Jerez","Madrid":"19 ms","Paris":"34 ms","London":"41 ms","Frankfurt":"42 ms","Warsaw":"59 ms","Stockholm":"60 ms","Istanbul":"71 ms","Riyadh":"108 ms"},"geometry":{"type":"Point","coordinates":[-6.137,36.685]}},
-    {"type":"Feature","properties":{"City":"Gothenburg","Stockholm":"19 ms","Warsaw":"30 ms","Frankfurt":"35 ms","London":"40 ms","Paris":"42 ms","Istanbul":"68 ms","Madrid":"68 ms","Riyadh":"119 ms"},"geometry":{"type":"Point","coordinates":[11.9746,57.7089]}},
-    {"type":"Feature","properties":{"City":"Saint Petersburg","Stockholm":"23 ms","Warsaw":"33 ms","Frankfurt":"37 ms","Paris":"44 ms","London":"44 ms","Istanbul":"67 ms","Madrid":"73 ms","Riyadh":"123 ms"},"geometry":{"type":"Point","coordinates":[30.3351,59.9343]}}
-  ]
-}
-```
+[![Ping map of Europe, with 7 measured cities](screenshots/europe.png)](https://vlravg1.pages.dev/servers)
 
 <details>
 <summary>Europe as a table</summary>
@@ -55,15 +43,7 @@ several cities close together: zoom in to split it.
 
 ### North America
 
-```geojson
-{
-  "type": "FeatureCollection",
-  "features": [
-    {"type":"Feature","properties":{"City":"Austin","US Central (Texas)":"7 ms","US Central (Georgia)":"17 ms","US Central (Illinois)":"26 ms","US East (N. Virginia)":"28 ms","US West (N. California)":"39 ms","US West (Oregon)":"54 ms"},"geometry":{"type":"Point","coordinates":[-97.7431,30.2672]}},
-    {"type":"Feature","properties":{"City":"Dallas","US Central (Texas)":"3 ms","US Central (Georgia)":"20 ms","US Central (Illinois)":"22 ms","US East (N. Virginia)":"32 ms","US West (N. California)":"36 ms","US West (Oregon)":"49 ms"},"geometry":{"type":"Point","coordinates":[-96.797,32.7767]}}
-  ]
-}
-```
+[![Ping map of North America, with 2 measured cities](screenshots/north-america.png)](https://vlravg1.pages.dev/servers)
 
 <details>
 <summary>North America as a table</summary>
@@ -76,7 +56,8 @@ several cities close together: zoom in to split it.
 </details>
 <!-- readings:end -->
 
-The maps and tables on this page redraw themselves whenever a reading is added.
+The pictures and tables on this page update themselves whenever a reading is
+added.
 
 ## Add your ping
 

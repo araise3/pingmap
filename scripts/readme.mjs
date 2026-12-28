@@ -7,9 +7,12 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { dataFile, readData } from './data.mjs';
 import { serversIn } from './lib.mjs';
-import { mapGeoJson, mapSvg } from './map.mjs';
+import { mapSvg } from './map.mjs';
 
 const REGION_NAMES = { eu: 'Europe', na: 'North America' };
+// Taken by scripts/screenshots.mjs.
+const SCREENSHOTS = { eu: 'screenshots/europe.png', na: 'screenshots/north-america.png' };
+const LIVE_MAP = 'https://vlravg1.pages.dev/servers';
 const cell = value => String(value).replace(/[|\\]/g, '\\$&').replace(/</g, '&lt;');
 const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 
@@ -28,13 +31,11 @@ export function readmeSections({ servers, observations, countries, states }) {
     }),
   ].join('\n');
   const regions = Object.keys(REGION_NAMES).filter(region => inRegion(region).length);
-  // One map per region: GitHub zooms each to its pins, so fewer of them bunch up.
-  const map = region => `\`\`\`geojson\n{\n  "type": "FeatureCollection",\n  "features": [\n${
-    mapGeoJson(servers, inRegion(region)).features.map(feature => `    ${JSON.stringify(feature)}`).join(',\n')}\n  ]\n}\n\`\`\``;
+  const screenshot = region => `[![Ping map of ${REGION_NAMES[region]}, with ${plural(inRegion(region).length, 'measured city', 'measured cities')}](${SCREENSHOTS[region]})](${LIVE_MAP})`;
   return {
     count: `**${plural(observations.length, 'city', 'cities')} measured so far**: ${regions.map(region => `${inRegion(region).length} in ${REGION_NAMES[region]}`).join(', ')}.`,
     readings: regions.map(region => [
-      `### ${REGION_NAMES[region]}`, '', map(region), '',
+      `### ${REGION_NAMES[region]}`, '', screenshot(region), '',
       '<details>', `<summary>${REGION_NAMES[region]} as a table</summary>`, '', table(region), '', '</details>',
     ].join('\n')).join('\n\n'),
   };

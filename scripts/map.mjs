@@ -1,7 +1,6 @@
-// Draws the README's two maps from the readings. No dependencies.
-//   mapSvg     every dot of land, coloured by the estimated ping to the
-//              nearest server, with the measured cities in white
-//   mapGeoJson the readings as pins for GitHub's interactive map
+// Draws the README's top picture, map.svg, from the readings: every dot of land
+// coloured by the estimated ping to the nearest server, with the measured cities
+// in white. No dependencies.
 // The estimate is the one vlravg's ping map uses: distance, plus each reading's
 // difference from it, weighted by how close the reading is.
 
@@ -111,19 +110,4 @@ ${text(width - 512, `${SCALE[0][0]} ms`, 'end')}<rect x="${width - 490}" y="${mi
 </g>
 </svg>
 `;
-}
-
-export function mapGeoJson(servers, observations) {
-  return {
-    type: 'FeatureCollection',
-    features: observations.map(observation => ({
-      type: 'Feature',
-      properties: {
-        City: observation.city,
-        ...Object.fromEntries(serversIn(servers, observation.region)
-          .map(server => [server.name, observation.pings[server.id]]).sort((a, b) => a[1] - b[1]).map(([name, ms]) => [name, `${ms} ms`])),
-      },
-      geometry: { type: 'Point', coordinates: observation.coords },
-    })),
-  };
 }

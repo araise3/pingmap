@@ -1,6 +1,7 @@
 name: Readme
 
-# Redraws the README's maps and tables whenever the data on main changes.
+# Updates the README's pictures and tables whenever the data on main changes,
+# so right after a pull request with a reading is merged.
 on:
   push:
     branches: [main]
@@ -28,11 +29,23 @@ jobs:
         run: node scripts/check.mjs
       - name: Redraw
         run: node scripts/readme.mjs
+      # Needs vlravg to be up. Without it the rest is still updated, and the run
+      # fails at the end so the old screenshots don't go unnoticed.
+      - name: Take the screenshots
+        id: screenshots
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node scripts/screenshots.mjs
       - name: Commit if anything changed
         run: |
-          git add README.md map.svg
+          git add README.md map.svg screenshots
           if git diff --cached --quiet; then echo "Already up to date."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update the README map"
+          git commit -m "Update the README pictures"
           git push origin HEAD:main
+      - name: Report failed screenshots
+        if: steps.screenshots.outcome == 'failure'
+        run: |
+          echo "::error::The screenshots were not updated; see the Take the screenshots step."
+          exit 1

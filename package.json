@@ -9,6 +9,7 @@
     "fix": "node scripts/check.mjs --fix",
     "build": "node scripts/build.mjs",
     "readme": "node scripts/readme.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
     "import": "node scripts/import-form.mjs",
     "test": "node --test \"tests/*.test.mjs\""
   }

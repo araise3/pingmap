@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { mapGeoJson, mapSvg, nearestPing, pingColor, projection } from '../scripts/map.mjs';
+import { mapSvg, nearestPing, pingColor, projection } from '../scripts/map.mjs';
 import { fillReadme, readmeSections } from '../scripts/readme.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url), 'utf8'));
@@ -35,14 +35,6 @@ test('colours follow the legend and blend between its steps', () => {
   assert.match(pingColor(33), /^#[0-9a-f]{6}$/);
 });
 
-test('a pin lists its own region\'s servers, lowest ping first', () => {
-  const pin = mapGeoJson(servers, observations).features.find(feature => feature.properties.City === 'Dallas');
-  const { City, ...pings } = pin.properties;
-  const values = Object.values(pings).map(value => parseInt(value, 10));
-  assert.equal(values.length, servers.filter(server => server.region === 'na').length);
-  assert.deepEqual(values, [...values].sort((a, b) => a - b));
-});
-
 test('a new reading reaches the README, and filling it twice changes nothing', () => {
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const dallas = observations.find(observation => observation.id === 'dallas');
@@ -50,9 +42,8 @@ test('a new reading reaches the README, and filling it twice changes nothing', (
   const filled = fillReadme(readme, readmeSections(more));
   assert.ok(filled.includes(`**${observations.length + 1} cities measured so far**`));
   assert.ok(filled.includes('| A\\|B &lt;i>, Texas |'));
-  assert.ok(filled.includes('"coordinates":[-104.9903,39.7392]'));
   assert.equal(fillReadme(filled, readmeSections(more)), filled);
-  const maps = [...filled.matchAll(/```geojson\n([\s\S]*?)\n```/g)].map(match => JSON.parse(match[1]).features.length);
-  assert.deepEqual(maps, ['eu', 'na'].map(region => more.observations.filter(entry => entry.region === region).length));
+  for (const [, picture] of filled.matchAll(/\]\(((?:screenshots\/)[^)]+)\)/g)) assert.ok(existsSync(new URL(`../${picture}`, import.meta.url)), picture);
+  assert.equal(filled.match(/\]\(screenshots\//g).length, 2);
   assert.throws(() => fillReadme('no markers', { count: 'x' }), /count:start/);
 });
