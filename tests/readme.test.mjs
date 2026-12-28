@@ -17,11 +17,14 @@ test('the estimate equals the reading in every measured city', () => {
     }
   }
   assert.equal(nearestPing(servers, [], 'na'), null);
+  // A region without readings still gets distance plus the typical offset.
+  const seoul = nearestPing(servers, observations, 'kr');
+  assert.ok(seoul([126.978, 37.5665]) >= 5 && seoul([126.978, 37.5665]) < seoul([129.0756, 35.1796]));
 });
 
 test('the picture shows every measured city and also draws without readings', () => {
   const svg = mapSvg(land, servers, observations);
-  assert.equal(svg.match(/r="6"\/>/g).length, observations.length);
+  assert.equal(svg.match(/r="5"\/>/g).length, observations.length);
   assert.doesNotMatch(svg, /NaN|undefined|null/);
   assert.doesNotMatch(mapSvg(land, servers, []), /NaN|undefined|null/);
   const { toScreen, toCoords } = projection(land);
@@ -45,5 +48,6 @@ test('a new reading reaches the README, and filling it twice changes nothing', (
   assert.equal(fillReadme(filled, readmeSections(more)), filled);
   for (const [, picture] of filled.matchAll(/\]\(((?:screenshots\/)[^)]+)\)/g)) assert.ok(existsSync(new URL(`../${picture}`, import.meta.url)), picture);
   assert.equal(filled.match(/\]\(screenshots\//g).length, 2);
+  assert.ok(filled.includes('Nobody has sent one from Asia Pacific, Korea, Brazil, or Latin America yet.'));
   assert.throws(() => fillReadme('no markers', { count: 'x' }), /count:start/);
 });

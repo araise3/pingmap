@@ -1,7 +1,10 @@
 // Shared helpers for checking, formatting and building the ping data.
 // No dependencies: Node 20 or newer is enough.
 
-export const REGIONS = ['eu', 'na'];
+export const REGION_NAMES = { eu: 'Europe', na: 'North America', ap: 'Asia Pacific', kr: 'Korea', br: 'Brazil', latam: 'Latin America' };
+export const REGIONS = Object.keys(REGION_NAMES);
+// Regions whose readings also name a state or province.
+export const STATE_REGIONS = ['na', 'kr', 'br'];
 export const OBSERVATION_KEYS = ['id', 'region', 'city', 'country', 'state', 'coords', 'date', 'countryReference', 'pings', 'otherPings', 'isp', 'notes'];
 export const SERVER_KEYS = ['id', 'region', 'name', 'country', 'coords'];
 // Two readings closer than this would sit on top of each other on the map
@@ -11,7 +14,7 @@ const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const COUNTRY_RE = /^[A-Z]{3}$/;
 // A reading only has pings to the servers of its own region.
 export const serversIn = (servers, region) => servers.filter(server => server.region === region);
-const STATE_RE = /^[A-Z]{2}-[A-Z]{2}$/;
+const STATE_RE = /^[A-Z]{2}-[A-Z0-9]{2}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const EARTH_KM = 6371;
 
@@ -102,11 +105,11 @@ export function validateObservations(observations, servers, { countries = null, 
     if (!COUNTRY_RE.test(country || '')) errors.push(`${where}: "country" must be a three-letter code like "DEU".`);
     else if (countryRegions && !countryRegions.has(country)) errors.push(`${where}: country "${country}" is not in countries.json.`);
     else if (countryRegions && knownRegion && countryRegions.get(country) !== region) errors.push(`${where}: ${country} is in region "${countryRegions.get(country)}", not "${region}".`);
-    if (region === 'na') {
-      if (typeof state !== 'string' || !STATE_RE.test(state)) errors.push(`${where}: "state" must be a state or province code like "US-TX" or "CA-ON".`);
+    if (STATE_REGIONS.includes(region)) {
+      if (typeof state !== 'string' || !STATE_RE.test(state)) errors.push(`${where}: "state" must be a state or province code like "US-TX", "BR-SP" or "KR-26".`);
       else if (stateCountries && !stateCountries.has(state)) errors.push(`${where}: state "${state}" is not in states.json.`);
       else if (stateCountries && stateCountries.get(state) !== country) errors.push(`${where}: state "${state}" is in ${stateCountries.get(state)}, not ${country}.`);
-    } else if (state !== null) errors.push(`${where}: "state" must be null outside North America.`);
+    } else if (state !== null) errors.push(`${where}: "state" must be null in ${region}; only ${STATE_REGIONS.join(', ')} have states.`);
 
     if (checkCoords(coords, where, errors)) {
       const near = placed.find(other => distanceKm(other.coords, coords) < MIN_SEPARATION_KM);
@@ -122,8 +125,8 @@ export function validateObservations(observations, servers, { countries = null, 
 
     if (typeof countryReference !== 'boolean') errors.push(`${where}: "countryReference" must be true or false.`);
     else if (countryReference && COUNTRY_RE.test(country || '')) {
-      // People pick a state or province in North America, a country elsewhere.
-      const place = region === 'na' ? state : country;
+      // People pick a state or province in some regions, a country elsewhere.
+      const place = STATE_REGIONS.includes(region) ? state : country;
       if (referenceFor.has(place)) errors.push(`${where}: ${place} already has a country reference (${referenceFor.get(place)}); only one observation per country, state or province can be.`);
       else referenceFor.set(place, where);
     }
@@ -183,7 +186,7 @@ const csvCell = value => {
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
 
-// One row per observation, one column per server; servers of the other region
+// One row per observation, one column per server; servers of other regions
 // are left empty.
 export function toCsv(servers, observations) {
   const header = ['id', 'region', 'city', 'country', 'state', 'longitude', 'latitude', 'date', 'country_reference', 'isp',
@@ -201,7 +204,7 @@ export function diffMarkdown(before, after) {
   const afterServers = new Map(after.servers.map(server => [server.id, server]));
   const oldById = new Map(before.observations.map(observation => [observation.id, observation]));
   const newById = new Map(after.observations.map(observation => [observation.id, observation]));
-  // Releases before the North America region have no region or state; gaining
+  // Releases before the first regions have no region or state; gaining
   // those fields is a format change, not a changed reading.
   const differs = (old, now, key) => key in old && old[key] !== now[key];
   const label = observation => `${observation.city} (${observation.state || observation.country}${observation.date ? `, ${observation.date}` : ''})`;

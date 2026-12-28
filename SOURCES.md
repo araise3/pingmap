@@ -10,6 +10,13 @@
   Atlanta, Chicago, Ashburn, San Jose, Portland) are assumptions: they come from
   one uncited 2023 [list](https://theglobalgaming.com/valorant/exact-server-location),
   which the only other page found naming them cites as its source.
+- **Asia Pacific, Korea, Brazil and Latin America servers**: Riot's
+  [server list](https://support.riotgames.com/en-us/valorant/support-tools/server-select)
+  as updated on 1 Jun 2026, read on 29 Dec 2026. No in-game list has confirmed
+  them yet. Coordinates are the cities, not datacenter addresses.
+- **Regions of countries**: which region a country belongs to follows geography,
+  not a list from Riot (Pakistan is in Asia Pacific, Puerto Rico in Latin
+  America). Mainland China has its own service and is left out.
 - **Austin and Dallas**: screenshots of the in-game NA server list, supplied on
   27 and 28 Dec 2026 with their origin cities. Each is one connection, dated the
   day it was supplied.
@@ -25,7 +32,6 @@
 - **States and provinces** (`states.json`): ISO 3166-2 codes and names from
   Natural Earth (public domain).
 - **Land dots** (`scripts/land.json`): a grid of dots over Natural Earth's 1:50m
-  countries (public domain), split into the EU region, the US and Canada, and
-  land the map doesn't cover. Only `map.svg` uses it.
+  countries (public domain), split by region, plus land the map doesn't cover. Only `map.svg` uses it.
 - Later readings come from the ping form, issues and pull requests; each
   release lists what it added.

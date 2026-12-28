@@ -318,5 +318,225 @@
     "code": "CA-YT",
     "name": "Yukon",
     "country": "CAN"
+  },
+  {
+    "code": "BR-AC",
+    "name": "Acre",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-AL",
+    "name": "Alagoas",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-AM",
+    "name": "Amazonas",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-AP",
+    "name": "Amapá",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-BA",
+    "name": "Bahia",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-CE",
+    "name": "Ceará",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-DF",
+    "name": "Federal District",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-ES",
+    "name": "Espírito Santo",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-GO",
+    "name": "Goiás",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-MA",
+    "name": "Maranhão",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-MG",
+    "name": "Minas Gerais",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-MS",
+    "name": "Mato Grosso do Sul",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-MT",
+    "name": "Mato Grosso",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-PA",
+    "name": "Pará",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-PB",
+    "name": "Paraíba",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-PE",
+    "name": "Pernambuco",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-PI",
+    "name": "Piauí",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-PR",
+    "name": "Paraná",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-RJ",
+    "name": "Rio de Janeiro",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-RN",
+    "name": "Rio Grande do Norte",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-RO",
+    "name": "Rondônia",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-RR",
+    "name": "Roraima",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-RS",
+    "name": "Rio Grande do Sul",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-SC",
+    "name": "Santa Catarina",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-SE",
+    "name": "Sergipe",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-SP",
+    "name": "São Paulo",
+    "country": "BRA"
+  },
+  {
+    "code": "BR-TO",
+    "name": "Tocantins",
+    "country": "BRA"
+  },
+  {
+    "code": "KR-11",
+    "name": "Seoul",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-26",
+    "name": "Busan",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-27",
+    "name": "Daegu",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-28",
+    "name": "Incheon",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-29",
+    "name": "Gwangju",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-30",
+    "name": "Daejeon",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-31",
+    "name": "Ulsan",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-41",
+    "name": "Gyeonggi",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-42",
+    "name": "Gangwon",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-43",
+    "name": "North Chungcheong",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-44",
+    "name": "South Chungcheong",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-45",
+    "name": "North Jeolla",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-46",
+    "name": "South Jeolla",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-47",
+    "name": "North Gyeongsang",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-48",
+    "name": "South Gyeongsang",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-49",
+    "name": "Jeju",
+    "country": "KOR"
+  },
+  {
+    "code": "KR-50",
+    "name": "Sejong",
+    "country": "KOR"
   }
 ]

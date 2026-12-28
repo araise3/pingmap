@@ -7,8 +7,9 @@ Pick whichever suits you:
 - **[The ping form](https://docs.google.com/forms/d/e/1FAIpQLSe9_NRhcOabPLSbwXg30tu5zTZ4s6TC-GrlKBsIVCbizl2NWw/viewform)**: EU servers only, no account needed. A maintainer checks your
   answer and adds it.
 - **An issue ([EU](../../issues/new?template=add-reading.yml),
-  [NA](../../issues/new?template=add-na-reading.yml))**: the same questions, on
-  GitHub.
+  [NA](../../issues/new?template=add-na-reading.yml),
+  [other regions](../../issues/new?template=add-other-reading.yml))**: the same
+  questions, on GitHub.
 - **A pull request**: append your reading to the end of
   [`observations.json`](observations.json) (fields in the
   [README](README.md#format)), then run `node scripts/check.mjs --fix` and
@@ -16,7 +17,7 @@ Pick whichever suits you:
   the Check workflow runs the same check and lists your changes in its summary.
 
 Your reading should come straight from the in-game server list, with every
-server of your region on it. NA readings also name their state or province
+server of your region on it. Readings from North America, Korea and Brazil also name their state or province
 (`state`, a code from [`states.json`](states.json)). Use your city's centre for `coords`, never your address.
 
 ## Fix or remove a reading
@@ -60,7 +61,7 @@ uses to find the columns. If you rename a question, rename it there too.
 ## The README's pictures
 
 `map.svg` and the tables in the README are drawn from the data by
-`node scripts/readme.mjs`. The two screenshots come from
+`node scripts/readme.mjs`. The screenshots, one for each region with readings, come from
 `node scripts/screenshots.mjs`, which opens vlravg's ping map in Chrome with this
 repository's readings. The Readme workflow runs both after every change to the
 data on `main` and commits the result, so a pull request doesn't need to include

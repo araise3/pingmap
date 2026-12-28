@@ -6,12 +6,11 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { dataFile, readData } from './data.mjs';
-import { serversIn } from './lib.mjs';
+import { REGION_NAMES, serversIn } from './lib.mjs';
 import { mapSvg } from './map.mjs';
 
-const REGION_NAMES = { eu: 'Europe', na: 'North America' };
 // Taken by scripts/screenshots.mjs.
-const SCREENSHOTS = { eu: 'screenshots/europe.png', na: 'screenshots/north-america.png' };
+const SCREENSHOTS = Object.fromEntries(Object.entries(REGION_NAMES).map(([region, name]) => [region, `screenshots/${name.toLowerCase().replaceAll(' ', '-')}.png`]));
 const LIVE_MAP = 'https://vlravg1.pages.dev/servers';
 const cell = value => String(value).replace(/[|\\]/g, '\\$&').replace(/</g, '&lt;');
 const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
@@ -31,9 +30,10 @@ export function readmeSections({ servers, observations, countries, states }) {
     }),
   ].join('\n');
   const regions = Object.keys(REGION_NAMES).filter(region => inRegion(region).length);
+  const waiting = Object.keys(REGION_NAMES).filter(region => !regions.includes(region)).map(region => REGION_NAMES[region]);
   const screenshot = region => `[![Ping map of ${REGION_NAMES[region]}, with ${plural(inRegion(region).length, 'measured city', 'measured cities')}](${SCREENSHOTS[region]})](${LIVE_MAP})`;
   return {
-    count: `**${plural(observations.length, 'city', 'cities')} measured so far**: ${regions.map(region => `${inRegion(region).length} in ${REGION_NAMES[region]}`).join(', ')}.`,
+    count: `**${plural(observations.length, 'city', 'cities')} measured so far**: ${regions.map(region => `${inRegion(region).length} in ${REGION_NAMES[region]}`).join(', ')}.${waiting.length ? ` Nobody has sent one from ${new Intl.ListFormat('en', { type: 'disjunction' }).format(waiting)} yet.` : ''}`,
     readings: regions.map(region => [
       `### ${REGION_NAMES[region]}`, '', screenshot(region), '',
       '<details>', `<summary>${REGION_NAMES[region]} as a table</summary>`, '', table(region), '', '</details>',

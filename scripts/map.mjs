@@ -4,7 +4,7 @@
 // The estimate is the one vlravg's ping map uses: distance, plus each reading's
 // difference from it, weighted by how close the reading is.
 
-import { distanceKm, serversIn } from './lib.mjs';
+import { REGIONS, distanceKm, serversIn } from './lib.mjs';
 
 const MS_PER_KM = 0.016;
 const INFLUENCE_KM = 1000;
@@ -16,14 +16,19 @@ const median = values => {
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 };
 
+const offset = ({ coords, pings }, server) => pings[server.id] - distanceKm(coords, server.coords) * MS_PER_KM;
+// What readings everywhere typically add to distance: all there is to go by in a
+// region nobody has sent a reading from.
+const typicalOffset = (servers, observations) => median(observations.flatMap(observation => serversIn(servers, observation.region).map(server => offset(observation, server))));
+
 // Returns a function from coordinates to the lowest estimated ping (ms) to any
-// server of the region, or null when the region has no readings.
+// server of the region, or null when there are no readings at all.
 export function nearestPing(servers, observations, region) {
   const readings = observations.filter(observation => observation.region === region);
-  if (!readings.length) return null;
+  if (!observations.length) return null;
   const models = serversIn(servers, region).map(server => {
-    const samples = readings.map(({ coords, pings }) => ({ coords, ms: pings[server.id], offset: pings[server.id] - distanceKm(coords, server.coords) * MS_PER_KM }));
-    return { server, samples, baseline: median(samples.map(sample => sample.offset)), floor: Math.min(5, ...samples.map(sample => sample.ms)) };
+    const samples = readings.map(({ coords, pings }) => ({ coords, ms: pings[server.id], offset: offset({ coords, pings }, server) }));
+    return { server, samples, baseline: samples.length ? median(samples.map(sample => sample.offset)) : typicalOffset(servers, observations), floor: Math.min(5, ...samples.map(sample => sample.ms)) };
   });
   const estimate = (coords, { server, samples, baseline, floor }) => {
     let correction = 0, total = 1;
@@ -65,7 +70,7 @@ export function mapSvg(land, servers, observations) {
   const { width, height, step, rows } = land;
   const { toScreen, toCoords } = projection(land);
   const cities = observations.map(({ coords }) => toScreen(coords)).filter(([x, y]) => x > 0 && x < width && y > 0 && y < height);
-  const estimates = Object.fromEntries(['eu', 'na'].map(region => [region, nearestPing(servers, observations, region)]));
+  const estimates = Object.fromEntries(REGIONS.map(region => [region, nearestPing(servers, observations, region)]));
   // Dots are zero-length round-capped strokes, one path per colour and size.
   const groups = new Map();
   const add = (color, size, opacity, x, y) => {
@@ -78,23 +83,23 @@ export function mapSvg(land, servers, observations) {
       for (let i = 0; i < runs.length; i += 2) {
         for (let column = runs[i]; column < runs[i] + runs[i + 1]; column++) {
           const x = column * step + (r % 2 ? step / 2 : 0);
-          if (cities.some(city => Math.hypot(city[0] - x, city[1] - y) < 9)) continue;
+          if (cities.some(city => Math.hypot(city[0] - x, city[1] - y) < 7)) continue;
           const estimate = estimates[kind];
-          if (!estimate) { add('#2c2c33', 3.4, 1, x, y); continue; }
+          if (!estimate) { add('#2c2c33', 2.8, 1, x, y); continue; }
           // Steps of 3 ms keep the file small and still look smooth.
           const ms = Math.round(estimate(toCoords([x, y])) / 3) * 3;
-          add(pingColor(ms), round(Math.max(3.4, 6.4 - ms / 32)), round(Math.max(.4, .95 - ms / 170)), x, y);
+          add(pingColor(ms), round(Math.max(3, 5.2 - ms / 40)), round(Math.max(.4, .95 - ms / 170)), x, y);
         }
       }
     }
   });
   const dots = [...groups].map(([style, d]) => `<path ${style} d="${d}"/>`).join('\n');
-  const white = cities.map(([x, y]) => `<circle cx="${round(x)}" cy="${round(y)}" r="6"/>`).join('');
+  const white = cities.map(([x, y]) => `<circle cx="${round(x)}" cy="${round(y)}" r="5"/>`).join('');
   const band = 84;
   const total = height + band, middle = height + band / 2;
   const text = (x, label, anchor = 'start') => `<text x="${x}" y="${middle + 12}" text-anchor="${anchor}">${label}</text>`;
   const stops = SCALE.map(([, color], i) => `<stop offset="${i / (SCALE.length - 1)}" stop-color="${color}"/>`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${total}" width="${width}" height="${total}" role="img" aria-label="Map of the estimated ping to the nearest VALORANT server in Europe and North America, with the measured cities in white">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${total}" width="${width}" height="${total}" role="img" aria-label="Map of the estimated ping to the nearest VALORANT server around the world, with the measured cities in white">
 <defs><linearGradient id="ping">${stops}</linearGradient><clipPath id="frame"><rect width="${width}" height="${total}" rx="20"/></clipPath></defs>
 <g clip-path="url(#frame)">
 <rect width="${width}" height="${total}" fill="#09090b"/>

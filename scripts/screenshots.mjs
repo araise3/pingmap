@@ -14,10 +14,11 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readData } from './data.mjs';
-import { buildDataset } from './lib.mjs';
+import { REGION_NAMES, buildDataset } from './lib.mjs';
 
 const PAGE = 'https://vlravg1.pages.dev/servers';
-const REGIONS = { eu: 'europe', na: 'north-america' };
+// Regions nobody has sent a reading from get no picture.
+const REGIONS = Object.fromEntries(Object.entries(REGION_NAMES).map(([region, name]) => [region, name.toLowerCase().replaceAll(' ', '-')]));
 const VIEWPORT = { width: 1100, height: 1000, deviceScaleFactor: 2, mobile: false };
 const sleep = ms => new Promise(done => setTimeout(done, ms));
 

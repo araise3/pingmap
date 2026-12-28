@@ -1,0 +1,62 @@
+name: Add a ping reading (Asia Pacific, Korea, Brazil, Latin America)
+description: Your ping to your region's servers from your city.
+title: "Reading: "
+labels: ["add reading"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open the server list next to the queue in VALORANT and copy the ping it shows for each server.
+        Everything below except the screenshot is published. Give your city, never your address.
+  - type: input
+    id: city
+    attributes:
+      label: City or town
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country, and in Korea and Brazil the state or province
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date of the reading
+      placeholder: "2026-12-05"
+    validations:
+      required: true
+  - type: textarea
+    id: pings
+    attributes:
+      label: Pings (ms)
+      description: Keep your region's servers and delete the rest.
+      value: |
+        Hong Kong:
+        Tokyo:
+        Singapore:
+        Sydney:
+        Mumbai:
+        Manila:
+        Seoul:
+        São Paulo:
+        Santiago:
+        Mexico City:
+        Miami:
+    validations:
+      required: true
+  - type: input
+    id: other
+    attributes:
+      label: Other servers (optional)
+      placeholder: "Frankfurt 180, London 190"
+  - type: input
+    id: isp
+    attributes:
+      label: Internet provider (optional)
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot (optional)
+      description: Drop a screenshot of the server list here. It helps us check the numbers; it is visible on this issue.

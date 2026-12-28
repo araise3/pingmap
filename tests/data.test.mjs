@@ -56,17 +56,26 @@ test('readings need every server, whole-ms pings and a sane place and date', () 
   }
 });
 
-test('North American readings use their own servers and name a state or province', () => {
+test('North American, Korean and Brazilian readings name a state or province, and every region uses its own servers', () => {
   assert.deepEqual(check([naReading('dallas', [-96.797, 32.7767])]), []);
   assert.deepEqual(check([naReading('toronto', [-79.3832, 43.6532], { country: 'CAN', state: 'CA-ON' })]), []);
+  assert.deepEqual(check([
+    reading('tokyo', [139.6917, 35.6895], { region: 'ap', country: 'JPN', pings: pings(20, 'ap') }),
+    reading('busan', [129.0756, 35.1796], { region: 'kr', country: 'KOR', state: 'KR-26', pings: pings(20, 'kr') }),
+    reading('rio', [-43.1729, -22.9068], { region: 'br', country: 'BRA', state: 'BR-RJ', pings: pings(20, 'br') }),
+    reading('lima', [-77.0428, -12.0464], { region: 'latam', country: 'PER', pings: pings(20, 'latam') }),
+  ]), []);
   const cases = [
     [naReading('a', [-96.797, 32.7767], { pings: pings() }), 'unknown server "frankfurt". Servers in na'],
     [naReading('a', [-96.797, 32.7767], { state: null }), 'state or province code'],
     [naReading('a', [-96.797, 32.7767], { state: 'US-ZZ' }), 'not in states.json'],
     [naReading('a', [-96.797, 32.7767], { state: 'CA-ON' }), 'is in CAN, not USA'],
     [naReading('a', [-96.797, 32.7767], { country: 'DEU' }), 'DEU is in region "eu"'],
-    [naReading('a', [-96.797, 32.7767], { region: 'ap' }), '"region" must be one of eu, na'],
-    [reading('a', [16.37, 48.2], { state: 'US-TX' }), 'must be null outside North America'],
+    [naReading('a', [-96.797, 32.7767], { region: 'cn' }), '"region" must be one of eu, na, ap, kr, br, latam'],
+    [reading('a', [139.6917, 35.6895], { region: 'ap', country: 'JPN', state: 'JP-13', pings: pings(20, 'ap') }), 'must be null in ap'],
+    [reading('a', [-46.6333, -23.5505], { region: 'br', country: 'BRA', pings: pings(20, 'br') }), 'state or province code'],
+    [reading('a', [-46.6333, -23.5505], { region: 'latam', country: 'BRA', pings: pings(20, 'latam') }), 'BRA is in region "br"'],
+    [reading('a', [16.37, 48.2], { state: 'US-TX' }), 'must be null in eu; only na, kr, br have states'],
   ];
   for (const [entry, message] of cases) {
     const errors = check([entry]);
@@ -114,7 +123,7 @@ test('the CSV and the release diff describe the readings', () => {
   assert.equal(csv.length, 2);
   assert.match(csv[0], /^id,region,city,country,state,/);
   assert.match(csv[1], /^vienna,eu,vienna,AUT,,/);
-  assert.ok(csv[1].endsWith(',,,,,,Mumbai 150; Tokyo 250,"a, ""b"""'));
+  assert.ok(csv[1].endsWith(`${','.repeat(servers.length - serversIn(servers, 'eu').length)}Mumbai 150; Tokyo 250,"a, ""b"""`));
 });
 
 test('form exports parse quoted CSV, local dates and free-text other pings', () => {
