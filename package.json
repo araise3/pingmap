@@ -1,5 +1,5 @@
 {
-  "name": "valorant-ping-map-data",
+  "name": "pingmap",
   "private": true,
   "description": "Community-collected VALORANT ping readings to the EU and North American servers, by city.",
   "type": "module",

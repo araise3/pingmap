@@ -78,11 +78,11 @@ see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Every change gets a dated release. These links always point to the newest one:
 
-- JSON: https://github.com/araise3/valorant-ping-map-data/releases/latest/download/ping-map-data.json
-- CSV: https://github.com/araise3/valorant-ping-map-data/releases/latest/download/observations.csv
+- JSON: https://github.com/araise3/pingmap/releases/latest/download/ping-map-data.json
+- CSV: https://github.com/araise3/pingmap/releases/latest/download/observations.csv
 
 Older versions and what changed in each are on the
-[releases page](https://github.com/araise3/valorant-ping-map-data/releases).
+[releases page](https://github.com/araise3/pingmap/releases).
 
 ## Format
 
