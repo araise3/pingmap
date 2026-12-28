@@ -68,14 +68,14 @@ America need them most: they have none yet. It takes about a minute:
 1. Turn off any VPN or ping booster, such as ExitLag.
 2. In VALORANT's lobby, open the signal bars icon above the player cards. The
    list shows your ping to each server.
-3. **Europe**: fill in the [ping form](https://docs.google.com/forms/d/e/1FAIpQLSe9_NRhcOabPLSbwXg30tu5zTZ4s6TC-GrlKBsIVCbizl2NWw/viewform), no account needed.
-   **North America**: open an [NA reading issue](../../issues/new?template=add-na-reading.yml).
-   **Asia Pacific, Korea, Brazil, Latin America**: open a
-   [reading issue for the other regions](../../issues/new?template=add-other-reading.yml).
+3. Send a screenshot of the list with the [ping form](https://tally.so/r/VpVPrj). It works for every
+   region and needs no account.
 
-On GitHub you can also open an
-[EU reading issue](../../issues/new?template=add-reading.yml) or a pull request;
-see [CONTRIBUTING.md](CONTRIBUTING.md).
+On GitHub you can also open a reading issue
+([EU](../../issues/new?template=add-reading.yml),
+[NA](../../issues/new?template=add-na-reading.yml),
+[other regions](../../issues/new?template=add-other-reading.yml)) or a pull
+request; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Download
 
@@ -141,11 +141,12 @@ interpolates between readings; its estimates elsewhere are not measurements.
 
 ## Privacy
 
-The form asks for a city, never an address, and does not collect names or
-email addresses. The city, country, date, pings, other pings and provider are
-published here. The screenshot link and the free-text note are only for the
-maintainer and are never published. To remove a reading, use the [removal
-form](../../issues/new?template=remove-reading.yml) or say so in the ping form.
+The form asks for a screenshot of the server list, a city and a country (and a
+state or province in the US and Canada), never an address, and does not collect
+names or email addresses. The place, the date and the pings are published here;
+the screenshot is only for the maintainer and is never published. Issues and
+pull requests are public, including any screenshot in them. To remove a reading,
+use the [removal form](../../issues/new?template=remove-reading.yml).
 
 ## License
 

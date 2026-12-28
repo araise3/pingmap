@@ -4,8 +4,9 @@
 
 Pick whichever suits you:
 
-- **[The ping form](https://docs.google.com/forms/d/e/1FAIpQLSe9_NRhcOabPLSbwXg30tu5zTZ4s6TC-GrlKBsIVCbizl2NWw/viewform)**: EU servers only, no account needed. A maintainer checks your
-  answer and adds it.
+- **[The ping form](https://tally.so/r/VpVPrj)**: a screenshot of your server list and your city, for
+  every region, no account needed. A maintainer reads the pings off it and adds
+  them.
 - **An issue ([EU](../../issues/new?template=add-reading.yml),
   [NA](../../issues/new?template=add-na-reading.yml),
   [other regions](../../issues/new?template=add-other-reading.yml))**: the same
@@ -28,8 +29,14 @@ request. A reading you contributed comes off on request, no reason needed.
 
 ## For maintainers: adding form answers
 
-The form belongs to the maintainer's Google account, which alone sees its
-answers. It was built by a short Apps Script (`createPingForm`, in the
+The ping form is in the maintainer's Tally account, which alone sees its
+answers. Read the pings off the screenshot, look up the city's coordinates (city
+centre, longitude first, 4 decimals at most), append the reading to
+`observations.json` and run `node scripts/check.mjs --fix`. Never store the
+screenshot or its link.
+
+Until 29 Dec 2026 the form was a Google Form for the EU servers, in the
+maintainer's Google account. The steps below import answers from that one. It was built by a short Apps Script (`createPingForm`, in the
 maintainer's Apps Script projects) so its question titles match
 `scripts/form.mjs` exactly.
 
@@ -55,7 +62,7 @@ maintainer's Apps Script projects) so its question titles match
    replaces the old one and edit that entry by hand.
 4. Commit and push. The release workflow publishes a new version.
 
-The form's question titles must match `scripts/form.mjs`, which the importer
+The Google Form's question titles must match `scripts/form.mjs`, which the importer
 uses to find the columns. If you rename a question, rename it there too.
 
 ## The README's pictures
