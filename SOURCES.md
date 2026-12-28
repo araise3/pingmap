@@ -24,5 +24,8 @@
   for Palestine are not ISO codes).
 - **States and provinces** (`states.json`): ISO 3166-2 codes and names from
   Natural Earth (public domain).
+- **Land dots** (`scripts/land.json`): a grid of dots over Natural Earth's 1:50m
+  countries (public domain), split into the EU region, the US and Canada, and
+  land the map doesn't cover. Only `map.svg` uses it.
 - Later readings come from the ping form, issues and pull requests; each
   release lists what it added.

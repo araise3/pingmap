@@ -1,0 +1,38 @@
+name: Readme
+
+# Redraws the README's maps and tables whenever the data on main changes.
+on:
+  push:
+    branches: [main]
+    paths: [servers.json, observations.json, countries.json, states.json, README.md, 'scripts/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme
+  cancel-in-progress: false
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the data
+        run: node scripts/check.mjs
+      - name: Redraw
+        run: node scripts/readme.mjs
+      - name: Commit if anything changed
+        run: |
+          git add README.md map.svg
+          if git diff --cached --quiet; then echo "Already up to date."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the README map"
+          git push origin HEAD:main

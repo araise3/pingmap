@@ -1,29 +1,97 @@
 # VALORANT ping map data
 
-Ping readings from real connections to VALORANT's EU and North American
-servers, one reading per city: what the in-game server list showed for
+Real pings from real connections to VALORANT's European and North American
+servers, one reading per city, open for anyone to use.
 
-- **EU**: Frankfurt, Paris, London, Warsaw, Stockholm, Istanbul, Madrid and
-  Riyadh. Seven cities so far.
-- **NA**: Texas, Georgia, Illinois, N. Virginia, N. California and Oregon. Two
-  cities so far, both in Texas, so more are especially welcome.
+[![Dot map of Europe and North America, coloured by the estimated ping to the nearest VALORANT server](map.svg)](https://vlravg1.pages.dev/servers)
 
-The readings power the ping map on [vlravg](https://vlravg1.pages.dev/servers),
-which estimates the ping from anywhere in Europe and around it, and in the
-United States and Canada, from these samples.
+**[Open the live ping map](https://vlravg1.pages.dev/servers)** ·
+**[Add your ping](#add-your-ping)** ·
+**[Download the data](#download)**
+
+The colours are estimates worked out from the readings. Only the white dots
+were measured.
+
+## Explore the readings
+
+<!-- count:start -->
+**9 cities measured so far**: 7 in Europe, 2 in North America.
+<!-- count:end -->
+Click a pin for that city's ping to every server. A blue circle with a number is
+several cities close together: zoom in to split it.
+
+<!-- readings:start -->
+### Europe
+
+```geojson
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type":"Feature","properties":{"City":"Berlin","Frankfurt":"13 ms","Paris":"19 ms","London":"24 ms","Warsaw":"31 ms","Stockholm":"35 ms","Istanbul":"44 ms","Madrid":"46 ms","Riyadh":"97 ms"},"geometry":{"type":"Point","coordinates":[13.405,52.52]}},
+    {"type":"Feature","properties":{"City":"Tbilisi","Istanbul":"40 ms","Frankfurt":"52 ms","Paris":"59 ms","London":"63 ms","Warsaw":"68 ms","Stockholm":"74 ms","Madrid":"85 ms","Riyadh":"136 ms"},"geometry":{"type":"Point","coordinates":[44.8271,41.7151]}},
+    {"type":"Feature","properties":{"City":"Helsinki","Stockholm":"15 ms","Warsaw":"28 ms","Frankfurt":"33 ms","London":"38 ms","Paris":"39 ms","Istanbul":"63 ms","Madrid":"64 ms","Riyadh":"117 ms"},"geometry":{"type":"Point","coordinates":[24.9384,60.1699]}},
+    {"type":"Feature","properties":{"City":"Luton","London":"8 ms","Paris":"13 ms","Frankfurt":"17 ms","Stockholm":"34 ms","Warsaw":"37 ms","Madrid":"40 ms","Istanbul":"49 ms","Riyadh":"104 ms"},"geometry":{"type":"Point","coordinates":[-0.4175,51.8787]}},
+    {"type":"Feature","properties":{"City":"Jerez","Madrid":"19 ms","Paris":"34 ms","London":"41 ms","Frankfurt":"42 ms","Warsaw":"59 ms","Stockholm":"60 ms","Istanbul":"71 ms","Riyadh":"108 ms"},"geometry":{"type":"Point","coordinates":[-6.137,36.685]}},
+    {"type":"Feature","properties":{"City":"Gothenburg","Stockholm":"19 ms","Warsaw":"30 ms","Frankfurt":"35 ms","London":"40 ms","Paris":"42 ms","Istanbul":"68 ms","Madrid":"68 ms","Riyadh":"119 ms"},"geometry":{"type":"Point","coordinates":[11.9746,57.7089]}},
+    {"type":"Feature","properties":{"City":"Saint Petersburg","Stockholm":"23 ms","Warsaw":"33 ms","Frankfurt":"37 ms","Paris":"44 ms","London":"44 ms","Istanbul":"67 ms","Madrid":"73 ms","Riyadh":"123 ms"},"geometry":{"type":"Point","coordinates":[30.3351,59.9343]}}
+  ]
+}
+```
+
+<details>
+<summary>Europe as a table</summary>
+
+| City | Lowest ping | Next lowest | Taken |
+| --- | --- | --- | --- |
+| Berlin, Germany | Frankfurt, 13 ms | Paris, 19 ms | unknown |
+| Gothenburg, Sweden | Stockholm, 19 ms | Warsaw, 30 ms | 2026-10-28 |
+| Helsinki, Finland | Stockholm, 15 ms | Warsaw, 28 ms | 2026-10-14 |
+| Jerez, Spain | Madrid, 19 ms | Paris, 34 ms | 2026-10-17 |
+| Luton, United Kingdom | London, 8 ms | Paris, 13 ms | 2026-10-15 |
+| Saint Petersburg, Russia | Stockholm, 23 ms | Warsaw, 33 ms | 2026-10-29 |
+| Tbilisi, Georgia | Istanbul, 40 ms | Frankfurt, 52 ms | 2026-10-13 |
+
+</details>
+
+### North America
+
+```geojson
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type":"Feature","properties":{"City":"Austin","US Central (Texas)":"7 ms","US Central (Georgia)":"17 ms","US Central (Illinois)":"26 ms","US East (N. Virginia)":"28 ms","US West (N. California)":"39 ms","US West (Oregon)":"54 ms"},"geometry":{"type":"Point","coordinates":[-97.7431,30.2672]}},
+    {"type":"Feature","properties":{"City":"Dallas","US Central (Texas)":"3 ms","US Central (Georgia)":"20 ms","US Central (Illinois)":"22 ms","US East (N. Virginia)":"32 ms","US West (N. California)":"36 ms","US West (Oregon)":"49 ms"},"geometry":{"type":"Point","coordinates":[-96.797,32.7767]}}
+  ]
+}
+```
+
+<details>
+<summary>North America as a table</summary>
+
+| City | Lowest ping | Next lowest | Taken |
+| --- | --- | --- | --- |
+| Austin, Texas | US Central (Texas), 7 ms | US Central (Georgia), 17 ms | 2026-12-27 |
+| Dallas, Texas | US Central (Texas), 3 ms | US Central (Georgia), 20 ms | 2026-12-28 |
+
+</details>
+<!-- readings:end -->
+
+The maps and tables on this page redraw themselves whenever a reading is added.
 
 ## Add your ping
 
-The more cities, the better the map. It takes a minute:
+The more cities, the better the map, and North America needs them most. It
+takes about a minute:
 
-1. In VALORANT, open the server list next to the queue (Play, then the
-   server or region selector). It shows your ping to each server.
-2. Fill in the [ping form](https://docs.google.com/forms/d/e/1FAIpQLSe9_NRhcOabPLSbwXg30tu5zTZ4s6TC-GrlKBsIVCbizl2NWw/viewform) with your city and those numbers.
-   The form covers the EU servers; for NA, use the issue below.
+1. Turn off any VPN or ping booster, such as ExitLag.
+2. In VALORANT's lobby, open the signal bars icon above the player cards. The
+   list shows your ping to each server.
+3. **Europe**: fill in the [ping form](https://docs.google.com/forms/d/e/1FAIpQLSe9_NRhcOabPLSbwXg30tu5zTZ4s6TC-GrlKBsIVCbizl2NWw/viewform), no account needed.
+   **North America**: open an [NA reading issue](../../issues/new?template=add-na-reading.yml).
 
-Or, with a GitHub account, open an issue
-([EU](../../issues/new?template=add-reading.yml),
-[NA](../../issues/new?template=add-na-reading.yml)) or a pull request; see [CONTRIBUTING.md](CONTRIBUTING.md).
+On GitHub you can also open an
+[EU reading issue](../../issues/new?template=add-reading.yml) or a pull request;
+see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Download
 

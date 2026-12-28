@@ -57,6 +57,14 @@ maintainer's Apps Script projects) so its question titles match
 The form's question titles must match `scripts/form.mjs`, which the importer
 uses to find the columns. If you rename a question, rename it there too.
 
+## The README's maps
+
+`map.svg`, the interactive map and the tables in the README are drawn from the
+data by `node scripts/readme.mjs`. The Readme workflow runs it after every
+change to the data on `main` and commits the result, so a pull request doesn't
+need to include them. Edit the README outside its `<!-- name:start -->` and
+`<!-- name:end -->` markers; what is between them is overwritten.
+
 ## Releases
 
 Every push to `main` that changes `servers.json` or `observations.json`
