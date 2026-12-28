@@ -5,8 +5,8 @@ servers, one reading per city: what the in-game server list showed for
 
 - **EU**: Frankfurt, Paris, London, Warsaw, Stockholm, Istanbul, Madrid and
   Riyadh. Seven cities so far.
-- **NA**: Texas, Georgia, Illinois, N. Virginia, N. California and Oregon. One
-  city so far, so more are especially welcome.
+- **NA**: Texas, Georgia, Illinois, N. Virginia, N. California and Oregon. Two
+  cities so far, both in Texas, so more are especially welcome.
 
 The readings power the ping map on [vlravg](https://vlravg1.pages.dev/servers),
 which estimates the ping from anywhere in Europe and around it, and in the

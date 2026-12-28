@@ -10,9 +10,9 @@
   Atlanta, Chicago, Ashburn, San Jose, Portland) are assumptions: they come from
   one uncited 2023 [list](https://theglobalgaming.com/valorant/exact-server-location),
   which the only other page found naming them cites as its source.
-- **Austin**: a screenshot of the in-game NA server list, supplied on 27 Dec
-  2026 with its origin city. It is one connection; the reading is dated the day
-  it was supplied.
+- **Austin and Dallas**: screenshots of the in-game NA server list, supplied on
+  27 and 28 Dec 2026 with their origin cities. Each is one connection, dated the
+  day it was supplied.
 - **First seven readings** (Berlin, Tbilisi, Helsinki, Luton, Jerez,
   Gothenburg, Saint Petersburg): screenshots of the in-game server list,
   collected for vlravg's ping map from 12 to 29 Oct 2026. Each is one

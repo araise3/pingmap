@@ -200,5 +200,26 @@
     "otherPings": {},
     "isp": null,
     "notes": null
+  },
+  {
+    "id": "dallas",
+    "region": "na",
+    "city": "Dallas",
+    "country": "USA",
+    "state": "US-TX",
+    "coords": [-96.797, 32.7767],
+    "date": "2026-12-28",
+    "countryReference": false,
+    "pings": {
+      "texas": 3,
+      "georgia": 20,
+      "illinois": 22,
+      "n-virginia": 32,
+      "n-california": 36,
+      "oregon": 49
+    },
+    "otherPings": {},
+    "isp": null,
+    "notes": null
   }
 ]

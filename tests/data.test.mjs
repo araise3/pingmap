@@ -29,7 +29,9 @@ test('the committed data is valid and canonical', () => {
   assert.deepEqual(check(observations, { today: undefined }), []);
   assert.equal(serialize(canonicalServers(servers)), readFileSync(join(root, 'servers.json'), 'utf8').replace(/\r\n/g, '\n'));
   assert.equal(serialize(canonicalObservations(observations, servers)), readFileSync(join(root, 'observations.json'), 'utf8').replace(/\r\n/g, '\n'));
-  assert.ok(observations.every(observation => observation.countryReference));
+  // Every country, state or province with readings has one the map shows.
+  const places = list => new Set(list.map(observation => observation.state || observation.country));
+  assert.deepEqual(places(observations.filter(observation => observation.countryReference)), places(observations));
 });
 
 test('readings need every server, whole-ms pings and a sane place and date', () => {
